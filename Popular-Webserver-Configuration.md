@@ -2,7 +2,7 @@
 Following provides a method to run Tomcat examples with JVMXRay.
 1) Download and install Tomcat per their instructions.
 2) Create a file in Tomcat's CATALINA_HOME\bin directory named, setenv.sh.
-3) Copy the following setenv.sh.
+3) Copy the following to setenv.sh.
 ```
 export CATALINA_HOME="/Users/milton/Tomcat/apache-tomcat-9.0.31"
 export CATALINA_OPTS="-Djava.security.manager=org.owasp.jvmxray.adaptors.ConsoleAdaptor"
