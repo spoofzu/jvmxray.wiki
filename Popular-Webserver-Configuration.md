@@ -10,11 +10,13 @@ export CLASSPATH=$CLASSPATH:$CATALINA_HOME/xlib/JVMXRay-0.0.1-SNAPSHOT.jar
 ```
 4) In setenv.sh update CATALINA_HOME to your own Tomcat root.
 5) In setenv.sh update the security manager in CATALINA_OPTS to be the adaptor you want to use.  The choice you make depends how you want to process the events.
+```
 Send events to system console use:  org.owasp.jvmxray.adaptors.ConsoleAdaptor
 Send events to Java logger use:  org.owasp.jvmxray.adaptors.JavaLoggingAdaptor
 Send events to Logback use:  org.owasp.jvmxray.adaptors.ConsoleAdaptor
 There's also a sample JMX adaptor: org.owasp.jvmxray.sample.JMXAdaptor
-Not not all properties are supported in the JMXAdaptor at the moment.
-6) In CATALINA_HOME create an xlib directory
+* Not not all properties are supported in the JMXAdaptor at the moment.
+```
+6) In CATALINA_HOME create a new xlib directory
 7) Copy the JVMXRay-0.0.1-SNAPSHOT.jar into the CATALINA_HOME\xlib directory.
 8) Start Tomcat by the appropriate file for your OS, startup.bat, startup.sh, etc.  If Tomcat is running you will need to restart it for the changes to take effect.
