@@ -1,2 +1,2 @@
 * [Home](Home)
-* [Sample Output](Sample)
+* [Popular Webserver Configuration](Popular Webserver Configuration)
