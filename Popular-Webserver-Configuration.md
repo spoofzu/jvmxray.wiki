@@ -1,7 +1,12 @@
+# Spring Boot v2.2.0.RELEASE, Spring v5.2.0.RELEASE
+Tried testing WebGoat with SprintBoot and couldn't get it to work.  Looks like a SpringBoot problem using security manager but waiting on the team.  A ticket was opened that captures the details.
+
+[SpringBoot Error With SecurityManager and AllPermission #24550](https://github.com/spring-projects/spring-framework/issues/24550)
+
 # Tomcat Version 9
 Following provides a method to run Tomcat examples with JVMXRay.
 1) Download and install Tomcat per their instructions.
-2) Create a file in Tomcat's CATALINA_HOME\bin directory named, setenv.sh.
+2) Create a file in Tomcat's CATALINA_HOME\\bin directory named, setenv.sh.
 3) Copy the following to setenv.sh.
 ```
 export CATALINA_HOME="/Users/milton/Tomcat/apache-tomcat-9.0.31"
@@ -15,8 +20,8 @@ Send events to system console use:  org.owasp.jvmxray.adaptors.ConsoleAdaptor
 Send events to Java logger use:  org.owasp.jvmxray.adaptors.JavaLoggingAdaptor
 Send events to Logback use:  org.owasp.jvmxray.adaptors.ConsoleAdaptor
 There's also a sample JMX adaptor: org.owasp.jvmxray.sample.JMXAdaptor
-* Not not all properties are supported in the JMXAdaptor at the moment.
+\* Not not all properties are supported in the JMXAdaptor at the moment.
 ```
 6) In CATALINA_HOME create a new xlib directory
-7) Copy the JVMXRay-0.0.1-SNAPSHOT.jar into the CATALINA_HOME\xlib directory.
+7) Copy the JVMXRay-0.0.1-SNAPSHOT.jar into the CATALINA_HOME\\xlib directory.
 8) Start Tomcat by the appropriate file for your OS, startup.bat, startup.sh, etc.  If Tomcat is running you will need to restart it for the changes to take effect.
