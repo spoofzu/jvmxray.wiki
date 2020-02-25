@@ -4,7 +4,7 @@ Following is a summary of events you can capture from JVMXRay.
 
 
 | EVENT TYPE                | DESCRIPTION                                                        |
-| -------------             |------------------------------------------------------------------- |
+| :-------------             | :------------------------------------------------------------------- |
 | ACCESS_SECURITY           | Event fired when permission with the specified permission target name should be granted or denied. |
 | ACCESS_THREAD             | Event fired when calling thread attempts to modify thread argument.  |
 | ACCESS_THREADGROUP        | Event fired when calling thread attempts to modify the thread group argument. |
@@ -39,7 +39,7 @@ Following is a summary of events you can capture from JVMXRay.
 Following is available metadata based upon event type.
 
 | EVENT TYPE                | METADATA DESCRIPTION                                                        |
-| -------------             |------------------------------------------------------------------- |
+| :-------------             |:------------------------------------------------------------------- |
 | ACCESS_SECURITY   	         | Target Permission Name, Call Stack (if present)| 
 | ACCESS_THREAD     		|  Thread Info, Call Stack (if present)| 
 | ACCESS_THREADGROUP 		|  ThreadGroup Info, Call Stack (if present)| 
