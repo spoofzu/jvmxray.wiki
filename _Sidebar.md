@@ -3,3 +3,4 @@
 * [Popular Webserver Configuration](https://github.com/spoofzu/jvmxray/wiki/Popular-Webserver-Configuration)
 * [Events & Metadata](https://github.com/spoofzu/jvmxray/wiki/Events-&-Metadata)
 * [Make JVMXRay Distribution From Source](https://github.com/spoofzu/jvmxray/wiki/Make-JVMXRay-Distribution-From-Source)
+* [Performance & Snakes on a Plane](https://github.com/spoofzu/jvmxray/wiki/Performance-&-Snakes-on-a-Plane)
