@@ -38,7 +38,7 @@ Following are the broader rules of filter behavior.
 **StringFilter** String filter builds upon the features of NullFilter but also includes some filtering capabilities.  3 filtering features are provided, *startswith*, for matching against the start of strings.  *endswith*, for matching the ends of strings.  *matches*, for matching on Java Regular Expressions.  Criteria are optional and processed in order, *jvmxray.filterN.startswithC*.  Where *C* is a number from 1 to 100. For more information about filtering criteria see the method notes with [java.lang.String](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/String.html#matches(java.lang.String)). Finally, an optional filter criteria specifies an event field for the criteria.  The number of fields available depend upon the event type but they may be visually identified by the type of event as in the following sample event,
 
 ```
-CONSOLEADAPTOR 2020-02-25 17:00:19 PST PERMISSION, n=setIO, a=, cn=java.lang.RuntimePermission,stack=\<disabled\>
+CONSOLEADAPTOR 2020-02-25 17:00:19 PST PERMISSION, n=setIO, a=, cn=java.lang.RuntimePermission,stack=<disabled>
 ```
 
 Skip over the event preamble, *CONSOLEADAPTOR 2020-02-25 17:00:19 PST PERMISSION*.  All event metadata is preceded by a key.  The first field begins at n=setIO. n is the key and this field is index 0.  The next is a=.  which is field 1, and has no assigned value in the example.  Field 2 is the Permission class.  Field 4 is the call stack information if present. 
