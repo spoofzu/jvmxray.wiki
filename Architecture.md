@@ -43,5 +43,9 @@ CONSOLEADAPTOR 2020-02-25 17:00:19 PST PERMISSION, n=setIO, a=, cn=java.lang.Run
 
 Skip over the event preamble, *CONSOLEADAPTOR 2020-02-25 17:00:19 PST PERMISSION*.  All event metadata is preceded by a key.  The first field begins at n=setIO. n is the key and this field is index 0.  The next is a=.  which is field 1, and has no assigned value in the example.  Field 2 is the Permission class.  Field 4 is the call stack information if present. 
 
-## Limitations
-At this time there is no policy enforcement in JVMXRay.  We will see what makes sense to include moving forward.  For now, baby steps and get event extraction and filtering correct then take on bigger goals.
+# Limitations
+
+Following are some limitations of JVMXRay.
+
+**No policy enforcement support**<br/>
+JVMXRay is an information collection technology.  It's possible we may include enforcement features in the future.  For now, we are taking baby steps, build everyone's experience with event processing, then perhaps take on bigger goals.
