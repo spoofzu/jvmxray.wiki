@@ -31,4 +31,10 @@ Aggregated events use: **org.owasp.jvmxray.adaptors.JVMXRayEventAggregatorAdapto
 8) Start Tomcat by the appropriate file for your OS, startup.bat, startup.sh, etc.  If Tomcat is running you will need to restart it for the changes to take effect.
 
 # Configuring jvmxray.properties
-Assuming you have completed the previous, you now can successfully start your project with jvmxray.  The next step is to select the events of interest you wish to capture.  The jar distributing includes a default jvmxray.properties.  It's likely once you get up and running you will want to capture events that are interesting to you.  Do do this you can download the latest [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) file.  Edit the file to capture the events of your interest.  Change your classpath to include this new file.  Alternatively, you can include a URL to load if your configuration is web server hosted. 
+Assuming you have completed the previous, you now can successfully start your project with jvmxray.  The next step is to select the events of interest you wish to capture.  The jar distribution includes a default jvmxray.properties.  Once you get up and running you will want to capture events that are interesting to you.  To do this you need to customize your jvmxray.properties file.
+
+1) Download the latest [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) file.  
+2) Edit the file to capture the events of your interest.  
+3) Change your classpath to include this new file.  Alternatively, you can include a URL to load if your configuration is web server hosted. 
+
+# Mission Accomplished, Your Running JVMXRay!
