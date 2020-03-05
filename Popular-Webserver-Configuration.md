@@ -10,16 +10,16 @@ Following provides a method to run Tomcat examples with JVMXRay.
 3) Copy the following to setenv.sh.
 ```
 export CATALINA_HOME="/Users/milton/Tomcat/apache-tomcat-9.0.31"
-export CATALINA_OPTS="-Djava.security.manager=org.owasp.jvmxray.adaptors.ConsoleAdaptor"
+export CATALINA_OPTS="-Djava.security.manager=org.owasp.jvmxray.adaptors.JVMXRayConsoleAdaptor"
 export CLASSPATH=$CLASSPATH:$CATALINA_HOME/xlib/JVMXRay-0.0.1-SNAPSHOT.jar
 ```
 4) In setenv.sh update CATALINA_HOME to your own Tomcat root.
 5) In setenv.sh update the security manager in CATALINA_OPTS to be the adaptor you want to use.  The choice you make depends how you want to process the events.
 ```
-Send events to system console use:  org.owasp.jvmxray.adaptors.ConsoleAdaptor
-Send events to Java logger use:  org.owasp.jvmxray.adaptors.JavaLoggingAdaptor
-Send events to Logback use:  org.owasp.jvmxray.adaptors.ConsoleAdaptor
-There's also a sample JMX adaptor: org.owasp.jvmxray.sample.JMXAdaptor
+Send events to system console use:  org.owasp.jvmxray.adaptors.JVMXRayConsoleAdaptor
+Send events to Java logger use:  org.owasp.jvmxray.adaptors.JVMXRayJavaLoggingAdaptor
+Send events to Logback use:  org.owasp.jvmxray.adaptors.JVMXRayLogbackAdaptor
+There's also a sample JMX adaptor: org.owasp.jvmxray.sample.JVMXRayJMXAdaptor
 \* Not not all properties are supported in the JMXAdaptor at the moment.
 ```
 6) In CATALINA_HOME create a new xlib directory
