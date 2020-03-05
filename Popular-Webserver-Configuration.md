@@ -25,3 +25,6 @@ There's also a sample JMX adaptor: org.owasp.jvmxray.sample.JVMXRayJMXAdaptor
 6) In CATALINA_HOME create a new xlib directory
 7) Copy the JVMXRay-0.0.1-SNAPSHOT.jar into the CATALINA_HOME\\xlib directory.
 8) Start Tomcat by the appropriate file for your OS, startup.bat, startup.sh, etc.  If Tomcat is running you will need to restart it for the changes to take effect.
+
+# Configuring jvmxray.properties
+Assuming you have completed the previous, you now can successfully start your project with jvmxray.  The next step is to select the events of interest you wish to capture.  The jar distributing includes a default jvmxray.properties.  It's likely once you get up and running you will want to capture events that are interesting to you.  Do do this you can download the latest [https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties](jvmxray.properties) file.  Edit the file to capture the events of your interest.  Change your classpath to include this new file.  Alternatively, you can include a URL to load if your configuration is web server hosted. 
