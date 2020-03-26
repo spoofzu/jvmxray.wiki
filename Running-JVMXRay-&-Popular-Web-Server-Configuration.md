@@ -10,31 +10,24 @@ Following provides a method to run Tomcat examples with JVMXRay.
 3) Copy the following to setenv.sh.
 ```
 export CATALINA_HOME="/Users/milton/Tomcat/apache-tomcat-9.0.31"
-export CATALINA_OPTS="-Djava.security.manager=org.owasp.jvmxray.adaptors.JVMXRayConsoleAdaptor"
-export CLASSPATH=$CLASSPATH:$CATALINA_HOME/xlib/JVMXRay-0.0.1-SNAPSHOT.jar
+export CATALINA_OPTS="-Djava.security.manager=org.owasp.jvmxray.api.NullSecurityManager"
+export CLASSPATH=$CLASSPATH:$CATALINA_HOME/xlib/JVMXRay-0.0.1-jar-with-dependencies.jar
 ```
 4) In setenv.sh update CATALINA_HOME to your own Tomcat root.
-5) In setenv.sh update the security manager in CATALINA_OPTS to be the adaptor you want to use.  The choice you make depends how you want to process the events.  Following are the adaptors you can choose,
+5) In CATALINA_HOME create a new xlib directory
+6) Copy the JVMXRay-0.0.1-jar-with-dependencies.jar into the CATALINA_HOME\\xlib directory.
+7)  Configuring jvmxray.properties.  The next step is to select the events of interest you wish to capture.  The jar distribution includes a default jvmxray.properties.  The jvmxray.properties initial configuration settings will work with the Tomcat examples.  Once your successful getting Tomcat examples to work you will likely need to revisit these settings for a larger deployment.  If you want to put the configuration file on your server, no need to unzip your jar, the latest [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) file is available in source.  
+8) Optional, you can the jvmxray.properties to capture other events.  If you refer to a jvmxray.properties file outside the jar you will need to pass the fully qualified name (URL or file) in the setting, {jvmxray.configuration}, normally a -D option you pass in your CATALINA_OPTS. 
+9) Start Tomcat.  
 
-System console: **org.owasp.jvmxray.adaptors.JVMXRayConsoleAdaptor**
+You should now be capturing events at the location specified in the property, jvmxray.event.nullsecuritymanager.spool.directory.  Keep in mind, that although the events are queued but not available until they are processed.  Next, we need to run an adaptor.
 
-Java logger use:  **org.owasp.jvmxray.adaptors.JVMXRayJavaLoggingAdaptor**
+# Running an Adaptor
+1) Optional, jvmxray configuration.  The configuration for your adaptor can be the same file you use for your server, the default as provided in the JAR, or another you specify.
+2) Run the adaptor of choice. The specific command line is based upon operating system but the following will work for testing default jvmxray.properties on *NIX systems, 
+```
+java -classpath .:* org.owasp.jvmxray.adaptors.JVMXRayConsoleAdaptor.
+```
+The command line it's executed within the same folder as the jvmxray jar (JVMXRay-0.0.1-jar-with-dependencies).
 
-Logback use:  **org.owasp.jvmxray.adaptors.JVMXRayLogbackAdaptor**
-
-JMX use: **org.owasp.jvmxray.adaptors.JVMXRayJMXAdaptor**
-
-Aggregated events use: **org.owasp.jvmxray.adaptors.JVMXRayEventAggregatorAdaptor**
-
-6) In CATALINA_HOME create a new xlib directory
-7) Copy the JVMXRay-0.0.1-SNAPSHOT.jar into the CATALINA_HOME\\xlib directory.
-8) Start Tomcat by the appropriate file for your OS, startup.bat, startup.sh, etc.  If Tomcat is running you will need to restart it for the changes to take effect.
-
-# Configuring jvmxray.properties
-Assuming you have completed the previous, you now can successfully start your project with jvmxray.  The next step is to select the events of interest you wish to capture.  The jar distribution includes a default jvmxray.properties.  Once you get up and running you will want to capture events that are interesting to you.  To do this you need to customize your jvmxray.properties file.
-
-1) Download the latest [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) file.  
-2) Edit the file to capture the events of your interest.  
-3) Change your classpath to include this new file.  Alternatively, you can include a URL to load if your configuration is web server hosted. 
-
-**Mission Accomplished, Your Running JVMXRay!**
+**Mission Accomplished, Your Running JVMXRay!  You should see queued messages scroll over your console window.**
