@@ -1,6 +1,7 @@
 # Summary Architecture
 JVMXRay functionality is physically organized around collection of events and processing events.  When collecting events a JVMXRay component, NullSecurityManger, is loaded into the JVM.  The NullSecurityManager extends an existing class in the Java security framework, [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html).  The extension is loaded into the application servers process via a JVM command line switch.  When loaded, NullSecurityManager begins to capture events to a local [SQLite*](https://sqlite.org/index.html) database which is used as a cache.  To process these cached events, users start an adaptor process.  Several adaptors are provided to handle events based upon project requirements like, console logging, logback logging, Java logging, etc.  Once started the adaptors begin processing queued events.  As events are logged they are removed from the queue.  Various features for managing the queue are provided.  Because capture of events and processing events are handled discretely, it's possible to restart adaptors or change adaptor implementations without loosing queued event data.
-/* SQLite is a free and open-source product provided and [licensed by Hwaci](https://sqlite.org/copyright.html).  Developers of jvmxray do not use SQLite directly but it's a required internal component of JVMXRay.
+
+* SQLite is a free and open-source product provided and [licensed by Hwaci](https://sqlite.org/copyright.html).  Developers of jvmxray do not use SQLite directly but it's a required internal component of JVMXRay.
 
 # Package Organization
 
