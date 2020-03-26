@@ -1,24 +1,19 @@
 # Package Organization
 
-**org.owasp.jvmxray.adaptors**, classes that extend from NullSecurityManager.  These classes control how the output and events are processed.  Different implementations are provided for handling events like logging to the console.  Designers can create new adaptors like send events to SIEM or big data tools.
+**org.owasp.jvmxray.adaptors**, These classes process previously captured events.  Different implementations are provided for handling events like logging to the console, event aggregation, etc.  Designers can extend these to create new adaptors like send events to your favorite SIEM or big data tools.
 
-**org.owasp.jvmxray.api**, classes that provide the core jvmxray core implementation.
+**org.owasp.jvmxray.adaptors.util**, Supporting code for adaptors.
 
-**org.owasp.jvmxray.filters**, classes that implement filtering to limit events to those of interest by implementors.
+**org.owasp.jvmxray.api**, classes that provide the core jvmxray core implementation for capturing JVM events.
 
-**org.owasp.jvmxray.samples**, work in process and examples.
+**org.owasp.jvmxray.filters**, classes that implement filtering to limit events to those of interest.  Designers may extend this code to filter events in new ways.
+
+**org.owasp.jvmxray.util**, jvmxray utility classes for working with files, db's, and properties, etc.
 
 **jvmxray.properties**, configuration settings for JVMXRay.
 
 # General Property Configuration
-**jvmxray.event.stacktrace**, this has 4 options: NONE, LIMITED, SOURCEPATH, FULL.  NONE disables trace information.  LIMITED produces an ordered list of classes.  SOURCEPATH, produces a list of classes but also includes source path information where the class was loaded, the jar name for example.  An example of the output looks like the following,
-
-```
-jar:file:/Users/milton/.m2/repository/junit/junit/4.12/junit-4.12.jar!/org/junit/
-internal/runners/model/ReflectiveCallable.class
-```
-
-In this case the class was loaded as a result of junit testing from the jar, *junit-4.12.jar*.
+General configuration information is maintained in file, [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties).  See file for additional details.
 
 # Filter Property Configuration
 Following are the broader rules of filter behavior.
