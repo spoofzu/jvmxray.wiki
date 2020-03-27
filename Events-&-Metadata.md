@@ -12,6 +12,7 @@ Following is a summary of events you can capture from JVMXRay.  The events are i
 | EVENT TYPE   | Event type fired as provided in JVMXRay Events table, ACCESS_SECURITY, ACCESS_THREAD, etc. |
 | METHOD SIGNATURE  | Overloaded method signature of [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html) called when method was fired.
 | MEMO | The contents of this field depended upon event type and described by the following table, JVMXRay Event Metadata.
+The appearance and format of the field data is dependent upon the choice of configuration and adaptor you use.
 
 # Important Related JVM Resources
 [Permissions in the JDK](https://docs.oracle.com/javase/8/docs/technotes/guides/security/permissions.html)
