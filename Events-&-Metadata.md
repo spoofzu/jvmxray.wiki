@@ -1,6 +1,6 @@
 Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by Oracle and specifications.
 
-#Anatomy of a JVMXRay Event
+# Anatomy of a JVMXRay Event
 ```
 2020-03-21 06:12:16 UTC 619 1 FILE_READ checkRead(String),/Users/milton/Tomcat/apache@tomcat@9.0.31/conf/context.xml 
 ```
@@ -12,12 +12,12 @@ Following is a summary of events you can capture from JVMXRay.  The events are i
 | EVENT TYPE   | Event type fired as provided in JVMXRay Events table, ACCESS_SECURITY, ACCESS_THREAD, etc. |
 | METHOD SIGNATURE  | Overloaded method signature of [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html) called when method was fired.
 
-#Important Related JVM Resources
+# Important Related JVM Resources
 [Permissions in the JDK](https://docs.oracle.com/javase/8/docs/technotes/guides/security/permissions.html)
 [Default Policy Implementation and Policy File Syntax](https://docs.oracle.com/javase/8/docs/technotes/guides/security/PolicyFiles.html)
 [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html)
 
-#JVMXRay Events
+# JVMXRay Events
 | EVENT TYPE                | DESCRIPTION                                                        |
 | :-------------             | :------------------------------------------------------------------- |
 | ACCESS_SECURITY           | Event fired when permission with the specified permission target name should be granted or denied. |
