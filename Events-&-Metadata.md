@@ -11,6 +11,7 @@ Following is a summary of events you can capture from JVMXRay.  The events are i
 | APPLICATION IDENTITY   | Unique identity assigned to the application instance that fired the event. |
 | EVENT TYPE   | Event type fired as provided in JVMXRay Events table, ACCESS_SECURITY, ACCESS_THREAD, etc. |
 | METHOD SIGNATURE  | Overloaded method signature of [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html) called when method was fired.
+| MEMO | The contents of this field depended upon event type and described by the following table, JVMXRay Event Metadata.
 
 # Important Related JVM Resources
 [Permissions in the JDK](https://docs.oracle.com/javase/8/docs/technotes/guides/security/permissions.html)
@@ -51,8 +52,8 @@ Following is a summary of events you can capture from JVMXRay.  The events are i
 | SOCKET_MULTICAST   		 | Event fired for multi-cast socket (join/leave/send/or receive) events. | 
 | SOCKET_MULTICAST_WITH_TTL	 | Event fired for multi-cast socket (join/leave/send/or receive) events will TTL.| 
 
+# JVMXRay Event Metadata
 Following is available metadata based upon event type.
-
 | EVENT TYPE                | METADATA DESCRIPTION                                                        |
 | :-------------             |:------------------------------------------------------------------- |
 | ACCESS_SECURITY   	         | Target Permission Name, Call Stack (if present)| 
