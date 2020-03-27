@@ -1,6 +1,6 @@
 * [Home](Home)
 * [Architecture](https://github.com/spoofzu/jvmxray/wiki/Architecture) 
-* [Running JVMXRay & Popular Webserver Configurations](https://github.com/spoofzu/jvmxray/wiki/Running-JVMXRay-&-Popular-Web-Server-Configuration)
+* [Running JVMXRay & Popular Webserver Configurations](https://github.com/spoofzu/jvmxray/wiki/Running-JVMXRay-&-Popular-Web-Server-Configurations)
 * [Events & Metadata](https://github.com/spoofzu/jvmxray/wiki/Events-&-Metadata)
 * [Make JVMXRay Distribution From Source](https://github.com/spoofzu/jvmxray/wiki/Make-JVMXRay-Distribution-From-Source)
 * [Performance & Snakes on a Plane](https://github.com/spoofzu/jvmxray/wiki/Performance-&-Snakes-on-a-Plane)
