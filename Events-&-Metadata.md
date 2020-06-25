@@ -22,7 +22,7 @@ The appearance and format of the field data is dependent upon the choice of conf
 
 [Default Policy Implementation and Policy File Syntax](https://docs.oracle.com/javase/8/docs/technotes/guides/security/PolicyFiles.html), provided as a reference but policy enforcement is not supported in the NullSecurityManager.
 
-# JVMXRay Events
+# JVMXRay Event Types
 | EVENT TYPE                | DESCRIPTION                                                        |
 | :-------------             | :------------------------------------------------------------------- |
 | ACCESS_SECURITY           | Event fired when permission with the specified permission target name should be granted or denied. |
