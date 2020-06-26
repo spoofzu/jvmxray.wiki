@@ -28,8 +28,6 @@ The appearance and format of the field data is dependent upon the choice of conf
 | ACCESS_SECURITY           | Event fired when permission with the specified permission target name should be granted or denied. |
 | ACCESS_THREAD             | Event fired when calling thread attempts to modify thread argument.  |
 | ACCESS_THREADGROUP        | Event fired when calling thread attempts to modify the thread group argument. | 
-| ACCESS_THREAD     	    |  Event fired when calling thread attempts to modify thread argument.| 
-| ACCESS_THREADGROUP 	    | Event fired when calling thread attempts to modify the thread group argument.| 
 | CLASSLOADER_CREATE 	    | Event fired upon creation of a new class loader.| 
 | EXIT               	    |  Event fired upon request to halt Java Virtual Machine with specified status code.| 
 | FACTORY                   | Event fired upon requests to set the socket factory used by ServerSocket or Socket, or the stream handler factory used by URL.| 
