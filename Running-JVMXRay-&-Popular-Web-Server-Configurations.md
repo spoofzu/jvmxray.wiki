@@ -1,8 +1,3 @@
-# Spring Boot v2.2.0.RELEASE, Spring v5.2.0.RELEASE
-Tried testing WebGoat with SprintBoot and couldn't get it to work.  Looks like a SpringBoot problem using security manager but waiting on the team.  A ticket was opened that captures the details.
-
-[SpringBoot Error With SecurityManager and AllPermission #24550](https://github.com/spring-projects/spring-framework/issues/24550)
-
 # Tomcat Version 9
 Following provides a method to run Tomcat examples with JVMXRay.
 1) Download and install Tomcat per their instructions.
@@ -32,3 +27,10 @@ java -classpath .:* org.owasp.jvmxray.adaptors.JVMXRayConsoleAdaptor.
 The command line it's executed within the same folder as the jvmxray jar (JVMXRay-0.0.1-jar-with-dependencies).
 
 **Mission Accomplished, Your Running JVMXRay!  You should see queued messages scroll over your console window.**
+
+---
+
+# Spring Boot v2.2.0.RELEASE, Spring v5.2.0.RELEASE
+Tried testing WebGoat with SprintBoot and couldn't get it to work.  Looks like a SpringBoot problem using security manager but waiting on the team.  A ticket was opened that captures the details.
+
+[SpringBoot Error With SecurityManager and AllPermission #24550](https://github.com/spring-projects/spring-framework/issues/24550)
