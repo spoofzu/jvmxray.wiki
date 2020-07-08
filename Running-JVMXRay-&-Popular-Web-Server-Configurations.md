@@ -2,12 +2,12 @@
 Following provides a method to run Tomcat examples with JVMXRay.
 1) Download and install Tomcat per their instructions.
 2) Create a file in Tomcat's CATALINA_HOME\\bin directory named, setenv.sh.
-3) Copy the following to setenv.sh.  Identity is 1 by default, update with any String value to reflect application unique cloud instance identity.  Used to differentiate this servers events with others in the cloud.
+3) Copy the following to **setenv.sh**.  Identity is 1 by default, update with any String value to reflect application unique cloud instance identity.  Used to differentiate this servers events with others in the cloud.
 ```
 export CATALINA_HOME="/Users/milton/Tomcat/apache-tomcat-9.0.31"
-export CATALINA_OPTS="-Djava.security.manager=org.owasp.jvmxray.api.NullSecurityManager " \
-       "-Djvmxray.event.nullsecuritymanager.server.identity=1"
 export CLASSPATH=$CLASSPATH:$CATALINA_HOME/xlib/JVMXRay-0.0.1-jar-with-dependencies.jar
+export CATALINA_OPTS="$CATALINA_OPTS -Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager"
+export CATALINA_OPTS="$CATALINA_OPTS -Djvmxray.event.nullsecuritymanager.server.identity=1"
 ```
 4) In setenv.sh update CATALINA_HOME to your own Tomcat root.
 5) In CATALINA_HOME create a new xlib directory
