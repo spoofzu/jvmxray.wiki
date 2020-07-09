@@ -2,7 +2,7 @@
 Following provides a method to run Tomcat examples with JVMXRay.
 1) Download and install Tomcat per their instructions.
 2) Create a file in Tomcat's CATALINA_HOME\\bin directory named, setenv.sh.
-3) Copy the following to **setenv.sh**.  Identity is 1 by default, update with any String value to reflect application unique cloud instance identity.  Used to differentiate this servers events with others in the cloud.
+3) Copy the following to **setenv.sh**.  Identity is 1 by default, update with any String value of allowable characters [FileUtil.ALLOWED_CHAR](https://github.com/spoofzu/jvmxray/blob/master/src/org/owasp/jvmxray/util/FileUtil.java) to reflect application unique cloud instance identity.  Used to differentiate this servers events with others in the cloud.
 ```
 export CATALINA_HOME="/Users/milton/Tomcat/apache-tomcat-9.0.31"
 export CLASSPATH=$CLASSPATH:$CATALINA_HOME/xlib/JVMXRay-0.0.1-jar-with-dependencies.jar
