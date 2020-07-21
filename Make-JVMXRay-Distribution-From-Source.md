@@ -4,4 +4,4 @@ Following are the steps to produce the distribution from source.  You will need 
 3) CD to the new jvmxray project folder
 4) Type, mvn package
 5) CD to target
-The jvmxray\target directory contains two jars.  One contains all JVMXRay dependencies the other does not.  If your using JVMXRay on an application server like Tomcat, try the jar without dependencies first, JVMXRay-0.0.1-SNAPSHOT.jar.
+The jvmxray\target directory contains two jars.  One contains all JVMXRay dependencies the other does not.  
