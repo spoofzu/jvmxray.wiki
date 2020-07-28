@@ -36,7 +36,8 @@ Following are the broader rules of filter behavior.
 1. Filters are processed in order, *jvmxray.filterN*, where *N* is 1-500.
 2. Each filter property will have one and only one events property, *jvmxray,filterN.events*.  These are the events that are assigned to filter.  Events types are provided in [Events & Metadata] (https://github.com/spoofzu/jvmxray/wiki/Events-&-Metadata).  Events are unique and must be assigned to a single filter.  
 3.  Each filter property will have one and only one class property, *jvmxray,filterN.class*.  The event property will match the fully qualified classname of the filter desired.  These filters are loaded by reflection so you can design your own.  Each event type as provided in [Events & Metadata]
-4.  Each filter property will have one and only one default property, *jvmxray,filterN.default*.  The default is 1 of 3 values, FilterAction.ALLOW, FilterAction.NEUTRAL, or FilterAction.DENY.  The meaning of this value is dependent upon the filter.
+4.  Each filter property will have one and only one stacktrace property, *jvmxray,filterN.stacktrace*.  Acceptable values for stacktrace are: NONE, LIMITED, SOURCEPATH, or FULL.  Only one value may be assigned per each filter.  Ok, for different filters to have different stractrace assignments.  For example, it's likely most filtered will be assigned NONE and filters of interested FULL.
+5.  Each filter property will have one and only one default property, *jvmxray,filterN.default*.  The default is 1 of 3 values, FilterAction.ALLOW, FilterAction.NEUTRAL, or FilterAction.DENY.  The meaning of this value is dependent upon the filter.
 
 # Filter Order
 1. Filters are processed in order, jvmxray.filter1-N.  When filters process events they may return 1 of 3 values, FilterAction.ALLOW, FilterAction.NEUTRAL, or FilterAction.DENY.
