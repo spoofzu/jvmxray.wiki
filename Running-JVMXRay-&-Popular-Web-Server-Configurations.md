@@ -8,8 +8,8 @@ Following are general instructions to run JVMXRay under any Java application or 
 >     -Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager
 5) Assign JVMXRay properties from URL. Loads configuration from the specified server.  Default is, ./jvmxray.properties which loads the configuration from jar file.<br/>
 >     -Djvmxray.configuration=https://host:port/
+When started, the server creates an initial unique identity in project root directory in a file, [jvmxrayinstanceid.properties](https://github.com/spoofzu/jvmxray/wiki/Architecture).  Each event is tagged with the unique identity.  JVMXRay will now begin capturing events and sending them to the server as specified in configuration.<br/>
 
-JVMXRay will now begin capturing events and sending them to the server as specified in configuration.<br/>
 **Mission Accomplished, Your Running JVMXRay!**
 
 # JVMXRay Running On - Tomcat Version 9
