@@ -9,3 +9,5 @@ Following are the steps to produce the distribution from source.  You will need 
 >       mvn package
 5) CD to target.  After the project is built, grab the jar binaries.  When complete, one directly contains all JVMXRay dependencies the other does not.  Grab the one appropriate jar file for your application.
 >       cd target/
+
+**That's it.  Your done!**
