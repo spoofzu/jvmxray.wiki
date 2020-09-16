@@ -1,4 +1,15 @@
-# Tomcat Version 9
+# JVMXRay Running On - Any Application Server
+Following are general instructions to run JVMXRay under any Java application or Java application server.<br/>
+1) Get JVMXray code.  First build JVMXRay from source (or download the binary), [details](https://github.com/spoofzu/jvmxray/wiki/Make-JVMXRay-Distribution-From-Source).<br/>
+2) CD to the JVMXRay project root (e.g., ~/github/jvmxray).<br/>
+      cd ~/github/jvmxray
+3) Copy JVMXRay jar to application server classpath (or edit classpath to find jar). Try the jar with dependencies first, JVMXRay-0.0.1-jar-with-dependencies.jar.  If your project includes JVMXRay dependencies, include the jar without dependencies.<br/>
+4) Turn on the security manager.<br/>
+     -Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager
+5) Assign JVMXRay properties from URL. Loads configuration from the specified server.  Default is, ./jvmxray.properties which loads the configuration from jar file.<br/>
+     -Djvmxray.configuration=https://host:port/
+
+# JVMXRay Running On - Tomcat Version 9
 Following provides a method to run Tomcat examples with JVMXRay.
 1) Download and install Tomcat per their instructions.
 2) Create a file in Tomcat's CATALINA_HOME\\bin directory named, setenv.sh.
