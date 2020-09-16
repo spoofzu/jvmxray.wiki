@@ -2,12 +2,15 @@
 Following are general instructions to run JVMXRay under any Java application or Java application server.<br/>
 1) Get JVMXray code.  First build JVMXRay from source (or download the binary), [details](https://github.com/spoofzu/jvmxray/wiki/Make-JVMXRay-Distribution-From-Source).<br/>
 2) CD to the JVMXRay project root (e.g., ~/github/jvmxray).<br/>
-      cd ~/github/jvmxray
+>      cd ~/github/jvmxray
 3) Copy JVMXRay jar to application server classpath (or edit classpath to find jar). Try the jar with dependencies first, JVMXRay-0.0.1-jar-with-dependencies.jar.  If your project includes JVMXRay dependencies, include the jar without dependencies.<br/>
 4) Turn on the security manager.<br/>
-     -Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager
+>     -Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager
 5) Assign JVMXRay properties from URL. Loads configuration from the specified server.  Default is, ./jvmxray.properties which loads the configuration from jar file.<br/>
-     -Djvmxray.configuration=https://host:port/
+>     -Djvmxray.configuration=https://host:port/
+
+JVMXRay will now begin capturing events and sending them to the server as specified in configuration.<br/>
+**Mission Accomplished, Your Running JVMXRay!**
 
 # JVMXRay Running On - Tomcat Version 9
 Following provides a method to run Tomcat examples with JVMXRay.
@@ -26,10 +29,6 @@ export CATALINA_OPTS="$CATALINA_OPTS -Djvmxray.event.nullsecuritymanager.server.
 7)  Configuring jvmxray.properties.  The next step is to select the events of interest you wish to capture.  The jar distribution includes a default jvmxray.properties.  The jvmxray.properties initial configuration settings will work with the Tomcat examples.  Once your successful getting Tomcat examples to work you will likely need to revisit these settings for a larger deployment.  If you want to put the configuration file on your server, no need to unzip your jar, the latest [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) file is available in source.  
 8) Optional, you can the jvmxray.properties to capture other events.  If you refer to a jvmxray.properties file outside the jar you will need to pass the fully qualified name (URL or file) in the setting, {jvmxray.configuration}, normally a -D option you pass in your CATALINA_OPTS. 
 9) Start Tomcat.  
-
-JVMXRay will now begin capturing events and sending them to the server as specified in configuration.
-
-**Mission Accomplished, Your Running JVMXRay!  You should see queued messages scroll over your console window.**
 
 ---
 
