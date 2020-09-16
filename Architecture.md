@@ -10,6 +10,11 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 
 **jvmxray.properties**, end-user configurable properties file.
 
+**jvmxrayinstanceid.properties**, end-user configurable unique server identity.  The server creates a default identity at the directory specified by jvmxray.properties setting, jvmxray.event.nullsecuritymanager.directory, in the file indicated by,jvmxray.event.nullsecuritymanager.id.file.  Following is a sample file.
+>      #JVMXRay Unique Server Identity
+>      #Wed Jul 29 15:49:39 PDT 2020
+>      id=3a62e1c1c91670b2-71d27040-1739cc455a5-8000
+
 # Package Organization
 
 **org.owasp.jvmxray.adaptors**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) These classes process previously captured events.  Different implementations are provided for handling events like logging to the console, event aggregation, etc.  Designers can extend these to create new adaptors like send events to your favorite SIEM or big data tools.
