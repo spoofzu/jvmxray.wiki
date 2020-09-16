@@ -2,7 +2,7 @@
 Following provides a method to run Tomcat examples with JVMXRay.
 1) Download and install Tomcat per their instructions.
 2) Create a file in Tomcat's CATALINA_HOME\\bin directory named, setenv.sh.
-3) Copy the following to **setenv.sh**.  Identity is 1 by default, update with any String value of allowable characters [FileUtil.ALLOWED_CHAR](https://github.com/spoofzu/jvmxray/blob/master/src/org/owasp/jvmxray/util/FileUtil.java) to reflect application unique cloud instance identity.  Used to differentiate this servers events with others in the cloud.
+3) Copy the following to **setenv.sh**.  Identity is a random VMID by default or one you assign, update with any String value of allowable characters [FileUtil.ALLOWED_CHAR](https://github.com/spoofzu/jvmxray/blob/master/src/org/owasp/jvmxray/util/FileUtil.java) to reflect application unique cloud instance identity.  The identity is used to identify each server's events uniquely along with others in the cloud.
 ```
 export CATALINA_HOME="/Users/milton/Tomcat/apache-tomcat-9.0.31"
 export CLASSPATH=$CLASSPATH:$CATALINA_HOME/xlib/JVMXRay-0.0.1-jar-with-dependencies.jar
@@ -16,15 +16,7 @@ export CATALINA_OPTS="$CATALINA_OPTS -Djvmxray.event.nullsecuritymanager.server.
 8) Optional, you can the jvmxray.properties to capture other events.  If you refer to a jvmxray.properties file outside the jar you will need to pass the fully qualified name (URL or file) in the setting, {jvmxray.configuration}, normally a -D option you pass in your CATALINA_OPTS. 
 9) Start Tomcat.  
 
-You should now be capturing events at the location specified in the property, jvmxray.event.nullsecuritymanager.spool.directory.  Keep in mind, that although the events are queued but not available until they are processed.  Next, we need to run an adaptor.
-
-# Running an Adaptor
-1) Optional, jvmxray configuration.  The configuration for your adaptor can be the same file you use for your server, the default as provided in the JAR, or another you specify.
-2) Run the adaptor of choice. The specific command line is based upon operating system but the following will work for testing default jvmxray.properties on *NIX systems, 
-```
-java -classpath .:* org.owasp.jvmxray.adaptors.JVMXRayConsoleAdaptor.
-```
-The command line it's executed within the same folder as the jvmxray jar (JVMXRay-0.0.1-jar-with-dependencies).
+JVMXRay will now begin capturing events and sending them to the server as specified in configuration.
 
 **Mission Accomplished, Your Running JVMXRay!  You should see queued messages scroll over your console window.**
 
