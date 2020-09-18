@@ -1,7 +1,7 @@
 Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by Oracle and specifications.
 
 # Anatomy of a JVMXRay Event
-The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  Externally, iEvent implementations (around 30 types) are represented by the following JSON example.
+The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  Events are represented in JSON when sent to the server.  Events, around 30 different types, are supported like the following JSON example.
 >       {"ievent": { 
 >          "cl": "org.owasp.jvmxray.event.SocketPackageDefineDAO",
 >          "st": "-1",
@@ -23,7 +23,19 @@ The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  
 | ca | Stacktrace.  Optional, stacktrace data if assigned. |
 | pa | Parameters.  Optional, 0-3 array values may be assigned, inclusive.  The array delimiters (long bar) are present whether or not an array value is assigned. |
 
-All JSON fields (cl, st, ts, etc) are present, even if unassigned.
+***IMPORTANT: All JSON fields (cl, st, ts, etc) are present, even if unassigned.  All data is UTF-8 encoded unless otherwise stated.***
+
+# Supported JVMXRay End-Points
+
+| END-POINT                | DESCRIPTION                                                        |
+| :-------------             | :------------------------------------------------------------------- |
+| /api/status/           | Supported methods: GET, POST.  Returns an HTML page suitable for display in a web browser.  Intended as a support tool to assess JVMXRay loading on the server.  No additional parameters supported.  Example: https://localhost:9123/api/status/ |
+| /api/event/           | (FUTURE, for now use echo) Supported methods: GET, POST.  Log an event.  No additional parameters supported.  Example: https://localhost:9123/api/event/ |
+| /api/echo/           | Supported methods: GET, POST.  Functionally equivalent to /api/event/ with two exceptions, 1) echoes the received event in the response, 2) includes a time in milliseconds representing the elapsed time from event creation to when the event was received by the server.  The end-point is used along with /api/status/ to assess performance.  No additional parameters supported.  Example: https://localhost:9123/api/status/ |
+| /api/logon/           | (FUTURE) Supported methods: GET, POST.  Authenticate client to server. |
+| /api/config/           | (FUTURE) Supported methods: GET, POST.  Return [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) configuration.  Keep in mind, it's typical configuration across clients in the cloud to use the same configuration file.  However, the server supports different configurations for different applications depending upon your design requirements. |
+
+***IMPORTANT: At the moment, all end-points are unauthenticated.  This will be improved in the future.  All data is UTF-8 encoded unless otherwise stated.***
 
 # JVMXRay Event Types
 | EVENT TYPE           |FIRED BY CALL TO    | DESCRIPTION                                                        |
