@@ -25,13 +25,6 @@ The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  
 
 All JSON fields (cl, st, ts, etc) are present, even if unassigned.
 
-# Important Related JVM Resources
-[Permissions in the JDK](https://docs.oracle.com/javase/8/docs/technotes/guides/security/permissions.html), technical documentation for JVM permissions.
-
-[java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html), This is the base class for NullSecurityManager and all security manager implementations.
-
-[Default Policy Implementation and Policy File Syntax](https://docs.oracle.com/javase/8/docs/technotes/guides/security/PolicyFiles.html), provided as a reference but policy enforcement is not supported in the NullSecurityManager.
-
 # JVMXRay Event Types
 | EVENT TYPE           |FIRED BY CALL TO    | DESCRIPTION                                                        |
 | :-------------       | :-------    | :------------------------------------------------------------------- |
@@ -94,3 +87,11 @@ Following is available metadata based upon event type.
 | SOCKET_LISTEN      		 | Port Number, Call Stack (if present) | 
 | SOCKET_MULTICAST   		| IP, Call Stack (if present) |     
 | SOCKET_MULTICAST_WITH_TTL	 | IP, TTL, Call Stack (if present) | 
+
+# Important Related JVM Resources
+The following are additional resources related to core Java features significant to JVMXRay.
+[Permissions in the JDK](https://docs.oracle.com/javase/8/docs/technotes/guides/security/permissions.html), technical documentation for JVM permissions.
+
+[java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html), This is the base class for NullSecurityManager and all security manager implementations.
+
+[Default Policy Implementation and Policy File Syntax](https://docs.oracle.com/javase/8/docs/technotes/guides/security/PolicyFiles.html), provided as a reference but policy enforcement is not supported in the NullSecurityManager.
