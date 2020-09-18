@@ -19,9 +19,9 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 
 **org.owasp.jvmxray.driver**, contains NullSecurityManager implementation and supporting code.
 
-**org.owasp.jvmxray.adaptors**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) These classes process previously captured events.  Different implementations are provided for handling events like logging to the console, event aggregation, etc.  Designers can extend these to create new adaptors like send events to your favorite SIEM or big data tools.
+**org.owasp.jvmxray.event**, event handling framework and implementation.
 
-**org.owasp.jvmxray.adaptors.util**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) Supporting code for adapters.
+**org.owasp.jvmxray.exception**, jvmxray exceptions.
 
 **org.owasp.jvmxray.api**, classes that provide the core jvmxray core implementation for capturing JVM events.
 
@@ -32,6 +32,10 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 **org.owasp.jvmxray.api.test** jvmxray unit-test cases.
 
 **org.owasp.jvmxray.server.test**, jvmxray test server used during unit-testing.
+
+**org.owasp.jvmxray.adaptors**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) These classes process previously captured events.  Different implementations are provided for handling events like logging to the console, event aggregation, etc.  Designers can extend these to create new adaptors like send events to your favorite SIEM or big data tools.
+
+**org.owasp.jvmxray.adaptors.util**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) Supporting code for adapters.
 
 
 # Important Files
