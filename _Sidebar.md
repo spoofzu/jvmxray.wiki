@@ -3,4 +3,4 @@
 * [Running JVMXRay & Webserver Configuration](https://github.com/spoofzu/jvmxray/wiki/Running-JVMXRay-&-Popular-Web-Server-Configurations)
 * [Architecture](https://github.com/spoofzu/jvmxray/wiki/Architecture) 
 * [Events & Metadata](https://github.com/spoofzu/jvmxray/wiki/Events-&-Metadata)
-* [Performance](https://github.com/spoofzu/jvmxray/wiki/Performance-&-Snakes-on-a-Plane)
+* [Performance](https://github.com/spoofzu/jvmxray/wiki/Performance)
