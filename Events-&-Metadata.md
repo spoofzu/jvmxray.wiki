@@ -22,6 +22,7 @@ The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  
 | et  | [org.owasp.jvmxray.event.iEvent](https://github.com/spoofzu/jvmxray/blob/master/src/org/owasp/jvmxray/event/IEvent.java) enumeration name, short name of the event type.  One of the following: ACCESS_SECURITY, ACCESS_THREAD, ACCESS_THREADGROUP, CLASSLOADER_CREATE, EXIT, FACTORY, FILE_DELETE, FILE_EXECUTE, FILE_READ, FILE_READ_WITH_CONTEXT, FILE_READ_WITH_FILEDESCRIPTOR, FILE_WRITE, FILE_WRITE_WITH_FILEDESCRIPTOR, LINK, PACKAGE_ACCESS, PACKAGE_DEFINE, PERMISSION, PERMISSION_WITH_CONTEXT, PRINT, PROPERTIES_ANY, PROPERTIES_NAMED, SOCKET_ACCEPT, SOCKET_CONNECT, SOCKET_CONNECT_WITH_CONTEXT, SOCKET_LISTEN, SOCKET_MULTICAST, SOCKET_MULTICAST_WITH_TTL. |
 | ca | Stacktrace.  Optional, stacktrace data if assigned. |
 | pa | Parameters.  Optional, 0-3 array values may be assigned, inclusive.  The array delimiters (long bar) are present whether or not an array value is assigned. |
+
 All JSON fields (cl, st, ts, etc) are present, even if unassigned.
 
 # Important Related JVM Resources
