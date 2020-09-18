@@ -17,6 +17,8 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 
 # Package Organization
 
+**org.owasp.jvmxray.driver**, contains NullSecurityManager implementation and supporting code.
+
 **org.owasp.jvmxray.adaptors**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) These classes process previously captured events.  Different implementations are provided for handling events like logging to the console, event aggregation, etc.  Designers can extend these to create new adaptors like send events to your favorite SIEM or big data tools.
 
 **org.owasp.jvmxray.adaptors.util**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) Supporting code for adapters.
@@ -27,7 +29,14 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 
 **org.owasp.jvmxray.util**, jvmxray utility classes for working with files, and properties, etc.
 
+
+# Important Files
+
+**org.owasp.jvmxray.driver.NullSecurityManager**, extends java.lang.SecurityManager and captures access to privileged resources.  Loaded via a Java command line switch to JVM being monitored, <code>-Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager</code>. 
+
 **jvmxray.properties**, configuration settings for JVMXRay.
+
+**logback.xml**, configuration settings for Logback.  Hardcoded to load from, <code>./logback.xml</code>.
 
 # General Property Configuration
 General configuration information is maintained in file, [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties).  See file for additional details.
