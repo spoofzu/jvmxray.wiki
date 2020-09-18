@@ -15,6 +15,8 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 >      #Wed Jul 29 15:49:39 PDT 2020
 >      id=3a62e1c1c91670b2-71d27040-1739cc455a5-8000
 
+**JVMXrayServletContainer** Minimal implementation of J2EE container designed to support JVMXRayServlet and unit-testing on client.
+
 # Package Organization
 
 **org.owasp.jvmxray.driver**, contains NullSecurityManager implementation and supporting code.
@@ -46,7 +48,7 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 
 **org.owasp.jvmxray.driver.NullSecurityManager**, extends java.lang.SecurityManager and captures access to privileged resources.  Loaded via a Java command line switch to JVM being monitored, <code>-Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager</code>. 
 
-**org.owasp.jvmxray.server.test.JVMXRayServletContainer**, J2EE servlet container for unit-testing support.  Don't use JVMXRayServletContainer for any other purposes.  It's not a fully implemented J2EE server and supports a very limited set of features practical for testing JVMXRay.
+**org.owasp.jvmxray.server.test.JVMXRayServletContainer**, Minimal implementation of J2EE container designed to support JVMXRayServlet and unit-testing on client.  Not supported for other purposes.
 
 **org.owasp.jvmxray.server.test.JVMXRayServlet**, J2EE servlet supporting features required for testing JVMXRay.
 
