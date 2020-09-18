@@ -1,5 +1,5 @@
 * [Home](Home)
-* [Create Distribution From Source](https://github.com/spoofzu/jvmxray/wiki/Create-Distribution-From-Source)
+* [Download & Create Distribution From Source](https://github.com/spoofzu/jvmxray/wiki/Download-&-Create-Distribution-From-Source)
 * [Running JVMXRay & Webserver Configuration](https://github.com/spoofzu/jvmxray/wiki/Running-JVMXRay-&-Popular-Web-Server-Configurations)
 * [Architecture](https://github.com/spoofzu/jvmxray/wiki/Architecture) 
 * [Events & Metadata](https://github.com/spoofzu/jvmxray/wiki/Events-&-Metadata)
