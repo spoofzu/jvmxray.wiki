@@ -34,7 +34,7 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 
 **org.owasp.jvmxray.driver.NullSecurityManager**, extends java.lang.SecurityManager and captures access to privileged resources.  Loaded via a Java command line switch to JVM being monitored, <code>-Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager</code>. 
 
-**jvmxray.properties**, configuration settings for JVMXRay.
+**jvmxray.properties**, configuration settings for JVMXRay.  Loaded via Java command line, <code>-Djvmxray.configuration=https://host:port/</code>.
 
 **logback.xml**, configuration settings for Logback.  Hardcoded to load from, <code>./logback.xml</code>.
 
