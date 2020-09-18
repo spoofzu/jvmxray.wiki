@@ -10,4 +10,6 @@ Following are the steps to produce the distribution from source.  You will need 
 5) CD to target.  After the project is built, grab the jar binaries.  When complete, one directly contains all JVMXRay dependencies the other does not.  Grab the one appropriate jar file for your application.
 >       cd target/
 
-**That's it.  Your done!**
+**That's it, you're ready to deploy!**
+
+[Next, Running JVMXRay & Webserver Configuration](https://github.com/spoofzu/jvmxray/wiki/Running-JVMXRay-&-Popular-Web-Server-Configurations)
