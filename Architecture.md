@@ -29,14 +29,23 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 
 **org.owasp.jvmxray.util**, jvmxray utility classes for working with files, and properties, etc.
 
+**org.owasp.jvmxray.api.test** jvmxray unit-test cases.
+
+**org.owasp.jvmxray.server.test**, jvmxray test server used during unit-testing.
+
 
 # Important Files
-
-**org.owasp.jvmxray.driver.NullSecurityManager**, extends java.lang.SecurityManager and captures access to privileged resources.  Loaded via a Java command line switch to JVM being monitored, <code>-Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager</code>. 
 
 **jvmxray.properties**, configuration settings for JVMXRay.  Loaded via Java command line, <code>-Djvmxray.configuration=https://host:port/</code>.
 
 **logback.xml**, configuration settings for Logback.  Hardcoded to load from, <code>./logback.xml</code>.
+
+**org.owasp.jvmxray.driver.NullSecurityManager**, extends java.lang.SecurityManager and captures access to privileged resources.  Loaded via a Java command line switch to JVM being monitored, <code>-Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager</code>. 
+
+**org.owasp.jvmxray.server.test.JVMXRayServletContainer**, J2EE servlet container for unit-testing support.  Don't use JVMXRayServletContainer for any other purposes.  It's not a fully implemented J2EE server and supports a very limited set of features practical for testing JVMXRay.
+
+**org.owasp.jvmxray.server.test.JVMXRayServlet**, J2EE servlet supporting features required for testing JVMXRay.
+
 
 # General Property Configuration
 General configuration information is maintained in file, [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties).  See file for additional details.
