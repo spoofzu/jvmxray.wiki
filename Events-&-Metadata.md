@@ -1,7 +1,7 @@
 Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by Oracle and specifications.
 
 # Anatomy of a JVMXRay Event
-The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  Externally, iEvent implementations (around 30 types) are represented by JSON as follows.
+The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  Externally, iEvent implementations (around 30 types) are represented by the following JSON example.
 >       {"ievent": { 
 >          "cl": "org.owasp.jvmxray.event.SocketPackageDefineDAO",
 >          "st": "-1",
