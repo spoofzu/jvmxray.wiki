@@ -1,19 +1,28 @@
 Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by Oracle and specifications.
 
 # Anatomy of a JVMXRay Event
-```
-2020-03-21 06:12:16 UTC 619 1 FILE_READ checkRead(String),/Users/milton/Tomcat/apache@tomcat@9.0.31/conf/context.xml 
-```
+The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  Externally, iEvent implementations (around 30 types) are represented by JSON as follows.
+>       {"ievent": { 
+>          "cl": "org.owasp.jvmxray.event.SocketPackageDefineDAO",
+>          "st": "-1",
+>          "ts": "1600458702416",
+>          "td": "main-1",
+>          "et": "PACKAGE_DEFINE",
+>          "id": "3a62e1c1c91670b2-71d27040-1739cc455a5-8000",
+>          "ca": "disabled",
+>          "pa": "dummypackagedefinition.jar"||
+>       }}
+
 | FIELD                | DESCRIPTION                                                        |
 | :-------------             | :------------------------------------------------------------------- |
-| DATE/TIME in UTC           | Timestamp event was generate when it was fired on server. |
-| EVENT COUNT            | Optional, Number of times the event was fired. This field is only provided by aggregation adaptor. |
-| APPLICATION IDENTITY   | Unique identity assigned to the application instance that fired the event. |
-| EVENT TYPE   | Event type fired as provided in JVMXRay Events table, ACCESS_SECURITY, ACCESS_THREAD, etc. |
-| METHOD SIGNATURE  | Overloaded method signature of [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html) called when method was fired.
-| MEMO | The contents of this field depended upon event type and described by the following table, JVMXRay Event Metadata. |
-
-The appearance and format of the field data is dependent upon the choice of configuration and adaptor you use.
+| cl           | Class name.  Implementation class for event. |
+| st            | State.  Reserved for future use. -1 assigned by default.  |
+| ts   | Timestamp.  Timestamp on the client when event was fired. |
+| td   | Thread.  Thread that fired the event. |
+| et  | [org.owasp.jvmxray.event.iEvent](https://github.com/spoofzu/jvmxray/blob/master/src/org/owasp/jvmxray/event/IEvent.java) enumeration name, short name of the event type.  One of the following: ACCESS_SECURITY, ACCESS_THREAD, ACCESS_THREADGROUP, CLASSLOADER_CREATE, EXIT, FACTORY, FILE_DELETE, FILE_EXECUTE, FILE_READ, FILE_READ_WITH_CONTEXT, FILE_READ_WITH_FILEDESCRIPTOR, FILE_WRITE, FILE_WRITE_WITH_FILEDESCRIPTOR, LINK, PACKAGE_ACCESS, PACKAGE_DEFINE, PERMISSION, PERMISSION_WITH_CONTEXT, PRINT, PROPERTIES_ANY, PROPERTIES_NAMED, SOCKET_ACCEPT, SOCKET_CONNECT, SOCKET_CONNECT_WITH_CONTEXT, SOCKET_LISTEN, SOCKET_MULTICAST, SOCKET_MULTICAST_WITH_TTL. |
+| ca | Stacktrace.  Optional, stacktrace data if assigned. |
+| pa | Parameters.  Optional, 0-3 array values may be assigned, inclusive.  The array delimiters (long bar) are present whether or not an array value is assigned. |
+All JSON fields (cl, st, ts, etc) are present, even if unassigned.
 
 # Important Related JVM Resources
 [Permissions in the JDK](https://docs.oracle.com/javase/8/docs/technotes/guides/security/permissions.html), technical documentation for JVM permissions.
