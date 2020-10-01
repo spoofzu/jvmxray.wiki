@@ -60,7 +60,7 @@ When JVMXRay processes it's property file, it resolves all variables to values, 
 
 See [properties file](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) for additional details.
 
-** Example Default Properties Assignments**
+**Example Default Properties Assignments**
 The following provides a sample of assignments on an OSX system.  Each operating system type and software provides different setting.  Check your operating system/servers documentation for additional details.
 >      Env, PATH=/usr/bin:/bin:/usr/sbin:/sbin
 >      Env, SHELL=/bin/bash
