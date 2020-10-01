@@ -50,9 +50,15 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 
 **org.owasp.jvmxray.server.test.JVMXRayServlet**, J2EE servlet supporting features required for testing JVMXRay.
 
+# Properties Configuration
+JVMXRay configuration information is maintained in a Java properties file, [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties). Within the properties file System Properties and Environment variables may be used.  Variables may appear anywhere in the key or value of property keypairs.  Consider the following example setting,
+>      #
+>      # jvmxray base directory.  On OSX user.home resolves to
+>      # /Users/milton
+>      jvmxray.event.nullsecuritymanager.directory=${sys:user.home}/
+When JVMXRay processes it's property file, it resolves all variables to values, and applies the settings.  If the setting exists, it's updated, and if not a new setting is added with the specified value.  Use caution to ensure keypairs are not misspelled or unpredictable operations may result.
 
-# General Property Configuration
-General configuration information is maintained in file, [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties).  See file for additional details.
+See [properties file](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) for additional details.
 
 # Filter Property Configuration
 Following are the broader rules of filter behavior.
