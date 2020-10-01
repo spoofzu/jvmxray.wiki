@@ -61,7 +61,7 @@ When JVMXRay processes it's property file, it resolves all variables to values, 
 See [properties file](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) for additional details.
 
 **Example Default Properties Assignments**
-The following provides a sample of assignments on an OSX system.  Each operating system type and software provides different setting.  Check your operating system/servers documentation for additional details.
+Each operating system type and software supports different settings.  The settings provided and values may be different on your server.  Check your operating system/servers documentation for additional details.  The following provides a sample of assignments on an OSX system.
 >      Env, PATH=/usr/bin:/bin:/usr/sbin:/sbin
 >      Env, SHELL=/bin/bash
 >      Env, JAVA_MAIN_CLASS_77482=org.eclipse.jdt.internal.junit.runner.RemoteTestRunner
