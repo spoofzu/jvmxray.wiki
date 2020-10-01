@@ -60,6 +60,78 @@ When JVMXRay processes it's property file, it resolves all variables to values, 
 
 See [properties file](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) for additional details.
 
+** Example Default Properties Assignments**
+The following provides a sample of assignments on an OSX system.  Each operating system type and software provides different setting.  Check your operating system/servers documentation for additional details.
+>      Env, PATH=/usr/bin:/bin:/usr/sbin:/sbin
+>      Env, SHELL=/bin/bash
+>      Env, JAVA_MAIN_CLASS_77482=org.eclipse.jdt.internal.junit.runner.RemoteTestRunner
+>      Env, SQLITE_EXEMPT_PATH_FROM_VNODE_GUARDS=/Users/milton/Library/WebKit/Databases
+>      Env, USER=milton
+>      Env, TMPDIR=/var/folders/zb/lw89d2ms76x75zfy_8btv4l40000gn/T/
+>      Env, SSH_AUTH_SOCK=/private/tmp/com.apple.launchd.GyTYdnsqks/Listeners
+>      Env, XPC_FLAGS=0x0
+>      Env, JAVA_STARTED_ON_FIRST_THREAD_64836=1
+>      Env, __CF_USER_TEXT_ENCODING=0x1F5:0x0:0x0
+>      Env, APP_ICON_64836=../Resources/Eclipse.icns
+>      Env, LOGNAME=milton
+>      Env, XPC_SERVICE_NAME=org.eclipse.platform.ide.1320
+>      Env, HOME=/Users/milton
+>      System, gopherProxySet=false
+>      System, awt.toolkit=sun.lwawt.macosx.LWCToolkit
+>      System, java.specification.version=11
+>      System, sun.cpu.isalist=
+>      System, sun.jnu.encoding=UTF-8
+>      System, java.class.path=/Users/milton/eclipse-workspace/JVMXRay/target/test-classes:/Users/milton/eclipse-workspace/JVMXRay/target/classes:/Users/milton/.m2/repository/org/owasp/security-logging-logback/1.1.6/security-logging-logback-1.1.6.jar:/Users/milton/.m2/repository/org/owasp/security-logging-common/1.1.6/security-logging-common-1.1.6.jar:/Users/milton/.m2/repository/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar:/Users/milton/.m2/repository/ch/qos/logback/logback-classic/1.2.0/logback-classic-1.2.0.jar:/Users/milton/.m2/repository/ch/qos/logback/logback-core/1.2.0/logback-core-1.2.0.jar:/Users/milton/.m2/repository/commons-codec/commons-codec/1.11/commons-codec-1.11.jar:/Users/milton/.m2/repository/javax/servlet/javax.servlet-api/4.0.1/javax.servlet-api-4.0.1.jar:/Users/milton/.m2/repository/junit/junit/4.12/junit-4.12.jar:/Users/milton/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/Applications/Eclipse.app/Contents/Eclipse/configuration/org.eclipse.osgi/636/0/.cp:/Applications/Eclipse.app/Contents/Eclipse/configuration/org.eclipse.osgi/635/0/.cp
+>      System, java.vm.vendor=Oracle Corporation
+>      System, sun.arch.data.model=64
+>      System, java.vendor.url=http://java.oracle.com/
+>      System, user.timezone=America/Los_Angeles
+>      System, os.name=Mac OS X
+>      System, java.vm.specification.version=11
+>      System, sun.java.launcher=SUN_STANDARD
+>      System, user.country=US
+>      System, sun.boot.library.path=/Library/Java/JavaVirtualMachines/jdk-11.0.1.jdk/Contents/Home/lib
+>      System, sun.java.command=org.eclipse.jdt.internal.junit.runner.RemoteTestRunner -version 3 -port 63090 -testLoaderClass org.eclipse.jdt.internal.junit4.runner.JUnit4TestLoader -loaderpluginname org.eclipse.jdt.junit4.runtime -classNames org.owasp.jvmxray.api.test.NullSecurityManagerTest
+>      System, http.nonProxyHosts=local|*.local|169.254/16|*.169.254/16
+>      System, jdk.debug=release
+>      System, sun.cpu.endian=little
+>      System, user.home=/Users/milton
+>      System, user.language=en
+>      System, java.specification.vendor=Oracle Corporation
+>      System, java.version.date=2018-10-16
+>      System, java.home=/Library/Java/JavaVirtualMachines/jdk-11.0.1.jdk/Contents/Home
+>      System, file.separator=/
+>      System, java.vm.compressedOopsMode=Zero based
+>      System, line.separator=
+>      System, java.specification.name=Java Platform API Specification
+>      System, java.vm.specification.vendor=Oracle Corporation
+>      System, java.awt.graphicsenv=sun.awt.CGraphicsEnvironment
+>      System, sun.management.compiler=HotSpot 64-Bit Tiered Compilers
+>      System, ftp.nonProxyHosts=local|*.local|169.254/16|*.169.254/16
+>      System, java.runtime.version=11.0.1+13-LTS
+>      System, user.name=milton
+>      System, path.separator=:
+>      System, os.version=10.15.6
+>      System, java.runtime.name=Java(TM) SE Runtime Environment
+>      System, file.encoding=UTF-8
+>      System, java.vm.name=Java HotSpot(TM) 64-Bit Server VM
+>      System, java.vendor.version=18.9
+>      System, java.vendor.url.bug=http://bugreport.java.com/bugreport/
+>      System, java.io.tmpdir=/var/folders/zb/lw89d2ms76x75zfy_112321gn/T/
+>      System, java.version=11.0.1
+>      System, user.dir=/Users/milton/eclipse-workspace/JVMXRay
+>      System, os.arch=x86_64
+>      System, java.vm.specification.name=Java Virtual Machine Specification
+>      System, java.awt.printerjob=sun.lwawt.macosx.CPrinterJob
+>      System, sun.os.patch.level=unknown
+>      System, java.library.path=/Users/milton/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.
+>      System, java.vendor=Oracle Corporation
+>      System, java.vm.info=mixed mode
+>      System, java.vm.version=11.0.1+13-LTS
+>      System, sun.io.unicode.encoding=UnicodeBig
+>      System, java.class.version=55.0
+>      System, socksNonProxyHosts=local|*.local|169.254/16|*.169.254/16
+
 # Filter Property Configuration
 Following are the broader rules of filter behavior.
 1. Filters are processed in order, *jvmxray.filterN*, where *N* is 1-500.
