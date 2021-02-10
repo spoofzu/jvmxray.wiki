@@ -1,4 +1,3 @@
-# Welcome to JVMXRay WIKI!
 
 *******************************************
 Select a topic from the menu to the right.
