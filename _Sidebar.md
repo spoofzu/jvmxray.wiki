@@ -1,5 +1,5 @@
 * [Home](Home)
-* [JVMXRay Requirements](https://github.com/spoofzu/jvmxray/wiki/JVMXRay-Requirements)
+* [Requirements](https://github.com/spoofzu/jvmxray/wiki/JVMXRay-Requirements)
 * [Download & Create Distribution From Source](https://github.com/spoofzu/jvmxray/wiki/Download-&-Create-Distribution-From-Source)
 * [Running JVMXRay & Webserver Configuration](https://github.com/spoofzu/jvmxray/wiki/Running-JVMXRay-&-Popular-Web-Server-Configurations)
 * [Architecture](https://github.com/spoofzu/jvmxray/wiki/Architecture) 
