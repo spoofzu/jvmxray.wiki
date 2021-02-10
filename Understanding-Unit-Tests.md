@@ -1,1 +1,13 @@
-sfsdf
+**path=/integration-tests/src/test/java/org/owasp/jvmxray/NullSecurityManagerTest.java**
+**class=org.owasp.jvmxray.NullSecurityManagerTest**
+junit test to ensure build compiles and each method implemented by java.lang.SecurityManager produces a successful expected result when called.  Not a comprehensive test by any measure but basic quality assurance.  The test is run via junit in the usual ways.  The test setup begins by setting debug logging on in the adaptor.  Creating an instance of NullSecurityManager and calling it's methods.  If the test server is running (e.g., JVMXRayStandaloneServer) the events are sent to the server.  If the agent db is configured, a SQLite* DB will be created on the agent, useful for testing.  Finally, if both the server and DB are unable on the agent, the events are sent to the console.  Once the test is started it will run until it's conclusion and terminate.
+
+**path=/jvmxray-collector/src/test/java/org/owasp/jvmxray/JVMXRayStandaloneServer.java**
+**class=org.owasp.jvmxray.JVMXRayStandaloneServer.java**
+A lightweight http web application service has been developed that implements the projects requirements.  JVMXRayStandaloneServer includes a main() and is started from Java in the usual ways (e.g., IDE, or command line, etc).  If started from your IDE via right clicking on the file then it's possible to debug both the agent and server in the same IDE session and handy for development.  Once the server is started it runs until it's terminated.
+
+**From a web browser, navigate to http://localhost:9123/api/config/**
+This page will trigger the jvmxrayclient.properties file to be sent to the browser window.  This is the configuration file that will initialize the agent with the desired properties.  If the end-point is unavailble for any reason it's loaded from the classpath.  The test is useful to see what the server is sending to the agent for configuration.
+
+**From a web browser, navigate to http://locahost:9123/api/status/**
+This page produces a minimal performance analysis.  For the moment, various information about transaction performance is included but it may be expanded in the future.  The performance information is interesting to understand the state of the server.  The tool is not a replacement for a performance analsysis tools but it's thought some basic support included by default will help everyone.
