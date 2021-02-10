@@ -11,7 +11,7 @@ This page will trigger the jvmxrayclient.properties file to be sent to the brows
 
 ![config](https://user-images.githubusercontent.com/8450615/107564736-a1940c00-6b97-11eb-8a3e-7b374c79792b.png)
 
-**Config Notes**
+**Config Note(s)**
 Feb 10, 2021: Today the configuration returned to agents is the same for all agents.  However, in the future it's expected to return different configuration depending upon the agents identity.
 
 **From a web browser, navigate to http://locahost:9123/api/status/**
