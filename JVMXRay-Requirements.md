@@ -1,12 +1,10 @@
-Runtime requirements.
-
-# Agent
-* Java Runtime Compliance, Java SE v9-14
+# Agent runtime 
+* Java runtime compliance, Java SE v9-14
 * Network connection to server
 
-# Server
-* Java Runtime Compliance, Java SE v9-14
+# Server runtime
+* Java runtime compliance, Java SE v9-14
 * Network connection to server
 
-# Coding standard
+# Coding standard(s)
 * Java SE v9
