@@ -10,18 +10,22 @@ A lightweight http web application service has been developed that implements th
 This page will trigger the jvmxrayclient.properties file to be sent to the browser window.  This is the configuration file that will initialize the agent with the desired properties.  If the end-point is unavailble for any reason it's loaded from the classpath.  The test is useful to see what the server is sending to the agent for configuration.  This end-point is available if JVMXRayStandaloneSever is running and firewalls are not blocking your connection between your browser and the server.
 
 **From a web browser, navigate to http://locahost:9123/api/status/**
-This page produces a minimal performance analysis.  For the moment, various information about transaction performance is included but it may be expanded in the future.  The performance information is interesting to understand the state of the server.  The tool is not a replacement for a performance analsysis tools but it's thought some basic support included by default will help everyone.  This end-point is available if JVMXRayStandaloneSever is running and firewalls are not blocking your connection between your browser and the server.  Image reflects status features at time of upload, Feb 10, 2021.
+This page produces a minimal performance analysis.  For the moment, various information about transaction performance is included but it may be expanded in the future.  The performance information is interesting to understand the state of the server.  The tool is not a replacement for a performance analysis tools but it's thought some basic support included by default will help everyone.  This end-point is available if JVMXRayStandaloneSever is running and firewalls are not blocking your connection between your browser and the server.
 
 ![jvmxrayperformance](https://user-images.githubusercontent.com/8450615/107563031-6e507d80-6b95-11eb-8428-4d8e29bb2da7.png)
 
-**Enable logging on agent
+**Enable logging on agent**
 The agent requirements are such that slf4j compliant loggers are not supported on the agent.  To enable debug logging on the agent assign the following System property to enable logging,
 
+```
 System.setProperty("jvmxray.lightlogger","DEBUG");
+```
 OR
+```
 -Djvmxray.lightlogger=DEBUG
+```
 
 Different log levels are supported like, NONE, DEBUG, INFO.  NONE is the default and disables most logging.  DEBUG is useful for testing but not very practical for production use.  DEBUG includes all error messages and all INFO type messages.  INFO is only INFO messages and produces much less output than DEBUG.
 
-**Enable logging on the server
+**Enable logging on the server**
 Server logging is configured via [logback.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/logback.xml) configuration on the server.  For more information about logback, see the [Logback Project Documentation](https://logback.qos.ch/documentation.html) page.  A book is offered by the project team or books are also available on Amazon.
