@@ -11,6 +11,7 @@ Following are the steps to produce the distribution from source.  You will need 
 >       cd target/
 >       cp jvmxray-agent-0.0.1-jar-with-dependencies.jar /path/to/where
 
-**That's it, you're ready to deploy!**
+**Congratulations!**
+Ok, now you have built JVMXRay binaries but how do you demonstrate it's working?  Let's try some quick unit tests.
 
-[Next, Running JVMXRay & Webserver Configuration](https://github.com/spoofzu/jvmxray/wiki/Running-JVMXRay-&-Popular-Web-Server-Configurations)
+[Understanding Unit Tests](https://github.com/spoofzu/jvmxray/wiki/Understanding-Unit-Tests)
