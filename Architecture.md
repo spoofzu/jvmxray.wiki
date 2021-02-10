@@ -1,4 +1,4 @@
-# Summary Architecture
+# Summary
 JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html) to monitor Java application access to protected resources.  A JVMXRay component, NullSecurityManger, is loaded into the JVM along with your application.  Generally, no user code improvements are required to use JVMXRay.  The NullSecurityManager works by extending an existing class in the Java security framework, [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html).  When your application server is started, the NullSecurityManager is loaded into your JVM via a command line switch.  Almost immediately, NullSecurityManager begins capturing security events and sending them to a centralized event server for processing.  JVMXRay decides the events to seen for processing according to user configuration as specified in [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties)
 
 # Components
