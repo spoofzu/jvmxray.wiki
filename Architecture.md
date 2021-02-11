@@ -40,7 +40,9 @@ JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.co
 
 # Important Files
 
-**jvmxray.properties**, configuration settings for JVMXRay.  Loaded via Java command line, <code>-Djvmxray.configuration=https://host:port/</code>.
+**[jvmxrayclient.properties](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/jvmxrayclient.properties)**, configuration settings for JVMXRay agents.  Loaded via Java command line, <code>-Djvmxray.configuration=https://host:port/</code>.
+
+**[jvmxrayserver.properties](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/src/main/resources/jvmxrayserver.properties)**, configuration settings for the JVMXRay server.  Due to the server requirements being different than client, the properties for the server are different than agents.  The server properties are loaded from the classpath.
 
 **logback.xml**, configuration settings for Logback.  Hardcoded to load from, <code>./logback.xml</code>.
 
