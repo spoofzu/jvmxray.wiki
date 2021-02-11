@@ -14,7 +14,8 @@ This page will trigger the jvmxrayclient.properties file to be sent to the brows
 ![config](https://user-images.githubusercontent.com/8450615/107564736-a1940c00-6b97-11eb-8a3e-7b374c79792b.png)
 
 **Config Note(s)**
-Feb 10, 2021: Today the configuration returned to agents is the same for all agents.  However, in the future it's expected to return different configuration depending upon the agents identity.
+* Feb 10, 2021, Today the configuration returned to agents is the same for all agents.  However, in the future it's expected to return different configuration depending upon the agents identity.
+* All configuration variables are resolved on the client.  For example, ```jvmxray.event.nullsecuritymanager.directory=${sys:user.home}${sys:file.separator}``` is resolved after it's de-serialized on the agent.  This provides interesting management capabilities for wide deployments.
 
 **From a web browser, navigate to http://locahost:9123/api/status/**
 This page produces a minimal performance analysis.  For the moment, various information about transaction performance is included but it may be expanded in the future.  The performance information is interesting to understand the state of the server.  The tool is not a replacement for a performance analysis tools but it's thought some basic support included by default will help everyone.  This end-point is available if JVMXRayStandaloneSever is running and firewalls are not blocking your connection between your browser and the server.
