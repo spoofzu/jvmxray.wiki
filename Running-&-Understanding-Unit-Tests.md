@@ -9,7 +9,7 @@ A lightweight http web application service has been developed that implements th
 ![intelij](https://user-images.githubusercontent.com/8450615/107569644-6a285e00-6b9d-11eb-8c5b-c97c6531e0e6.png)
 
 **From a web browser, navigate to http://localhost:9123/api/config/**
-This page will trigger the jvmxrayclient.properties file to be sent to the browser window.  This is the configuration file that will initialize the agent with the desired properties.  If the end-point is unavailable for any reason it's loaded locally from the agent's classpath.  The test is useful to see what the server is sending to the agent for configuration.  This end-point is available if JVMXRayStandaloneSever is running and firewalls are not blocking your connection between your browser and the server.
+When the server is running, navigating to this page will trigger the jvmxrayclient.properties file to be sent to the browser window.  This is the configuration file that will initialize the agent with the desired properties.  If the end-point is unavailable for any reason it's loaded locally from the agent's classpath.  The test is useful to see what the server is sending to the agent for configuration.  This end-point is available if JVMXRayStandaloneSever is running and firewalls are not blocking your connection between your browser and the server.
 
 ![config](https://user-images.githubusercontent.com/8450615/107564736-a1940c00-6b97-11eb-8a3e-7b374c79792b.png)
 
@@ -18,7 +18,7 @@ This page will trigger the jvmxrayclient.properties file to be sent to the brows
 * All configuration variables are resolved on the client.  For example, ```jvmxray.event.nullsecuritymanager.directory=${sys:user.home}${sys:file.separator}``` is resolved after it's de-serialized on the agent.  This provides interesting management capabilities for wide deployments.
 
 **From a web browser, navigate to http://locahost:9123/api/status/**
-This page produces a minimal performance analysis.  For the moment, various information about transaction performance is included but it may be expanded in the future.  The performance information is interesting to understand the state of the server.  The tool is not a replacement for a performance analysis tools but it's thought some basic support included by default will help everyone.  This end-point is available if JVMXRayStandaloneSever is running and firewalls are not blocking your connection between your browser and the server.
+When the server is running, navigating to this page produces a minimal performance analysis.  For the moment, information about transaction performance is included but it may be expanded to be more useful in the future.  The performance information is interesting to understand the state of the server.  The tool is not intended as a replacement for commercial performance analysis tools but it's thought some basic support included by default will help everyone.  This end-point is available if JVMXRayStandaloneSever is running and firewalls are not blocking your connection between your browser and the server.
 
 ![jvmxrayperformance](https://user-images.githubusercontent.com/8450615/107563031-6e507d80-6b95-11eb-8428-4d8e29bb2da7.png)
 
