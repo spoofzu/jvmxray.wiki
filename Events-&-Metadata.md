@@ -1,5 +1,18 @@
 Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by Oracle and specifications.
 
+
+```
+INFORMATION:
+Please keep in mind, while this page describes project architecture related to events and event metadata,
+
+THIRD PARTY CLIENT/SERVER CONFIGURATION ARE NOT CURRENTLY SUPPORTED.  JVMXRAY AGENTS ARE DESIGNED
+TO COMMUNICATE ONLY TO JVMXRAY SERVERS.  LIKEWISE, JVMXRAY SERVERS ARE ONLY DESIGNED TO COMMUNICATE
+WITH JVMXRAY CLIENTS.
+
+The intention is not to sniffle anyone's progress but as a team we only plan to respond to concerns
+relating to agents/servers developed by the team.
+```
+
 # Anatomy of a JVMXRay Event
 The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  Events are represented in JSON when sent to the server.  Events, around 30 different types, are supported like the following JSON example.
 >       {"ievent": { 
