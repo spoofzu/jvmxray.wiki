@@ -3,11 +3,13 @@ Following is a summary of events you can capture from JVMXRay.  The events are i
 
 ```
 INFORMATION:
-Please keep in mind, while this page describes project architecture related to events and event metadata,
+Please keep in mind, while this page describes project 
+architecture related to events and event metadata,
 
-THIRD PARTY CLIENT/SERVER CONFIGURATION ARE NOT CURRENTLY SUPPORTED.  JVMXRAY AGENTS ARE DESIGNED
-TO COMMUNICATE ONLY TO JVMXRAY SERVERS.  LIKEWISE, JVMXRAY SERVERS ARE ONLY DESIGNED TO COMMUNICATE
-WITH JVMXRAY CLIENTS.
+THIRD PARTY CLIENT/SERVER CONFIGURATION ARE NOT CURRENTLY
+SUPPORTED.  JVMXRAY AGENTS ARE DESIGNED TO COMMUNICATE
+ONLY TO JVMXRAY SERVERS.  LIKEWISE, JVMXRAY SERVERS ARE
+ONLY DESIGNED TO COMMUNICATE WITH JVMXRAY CLIENTS.
 
 The intention is not to sniffle anyone's progress but as a team we only plan to respond to concerns
 relating to agents/servers developed by the team.
