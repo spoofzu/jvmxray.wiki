@@ -11,9 +11,8 @@ SUPPORTED.  JVMXRAY AGENTS ARE DESIGNED TO COMMUNICATE
 ONLY TO JVMXRAY SERVERS.  LIKEWISE, JVMXRAY SERVERS ARE
 ONLY DESIGNED TO COMMUNICATE WITH JVMXRAY CLIENTS.
 
-The intention is not to sniffle progress but keep
-communications focused on the project and project
-code.
+The intention is not to slow progress for implementors
+but instead keep communications focused on the project.
 ```
 
 # Anatomy of a JVMXRay Event
