@@ -48,6 +48,7 @@ The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  
 | /api/event/           | Supported methods: GET, POST.  Log an event.  No additional parameters supported.  Example: https://localhost:9123/api/event/ |
 | /api/echo/           | Supported methods: GET, POST.  Functionally equivalent to /api/event/ with two exceptions, 1) echoes the received event received in the response, 2) includes a time in milliseconds representing the elapsed time from event creation to when the event was received by the server.  The end-point is used along with /api/status/ to assess performance.  No additional parameters supported.  Example: https://localhost:9123/api/status/ |
 | /api/logon/           | (FUTURE) Supported methods: GET, POST.  Authenticate client to server. |
+| /api/logoff/           | (FUTURE) Supported methods: GET, POST.  Logoff and release session. |
 | /api/config/           | Supported methods: GET, POST.  Return [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) configuration to client.  Note Feb 10, 2021, In the near future per agent configuration is supported.  Per agent configuration is useful when you want Production agents to have different configuration then agents on back office systems, etc.  |
 
 ***IMPORTANT: At the moment, all end-points are unauthenticated.  This will be improved in the future.  All data is UTF-8 encoded unless otherwise stated.***
