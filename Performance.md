@@ -1,4 +1,4 @@
-The following are some random empirical ideas on performance.
+The following are random ideas on performance.  
 
 # General Strategies
 
