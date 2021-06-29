@@ -1,6 +1,15 @@
 # Summary
 JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html) to monitor Java application access to protected resources.  A JVMXRay component, NullSecurityManger, is loaded into the JVM along with your application.  Generally, no user code improvements are required to use JVMXRay.  The NullSecurityManager works by extending an existing class in the Java security framework, [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html).  When your application server is started, the NullSecurityManager is loaded into your JVM via a command line switch.  Almost immediately, NullSecurityManager begins capturing security events and sending them to a centralized event server for processing.  JVMXRay decides the events to seen for processing according to user configuration as specified in [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties)
 
+````
+INFORMATION
+JVMXRay diagram shows a general arrangement of the components and typical use.  JVMXRay may be
+used with web applications, as show, but it can be used with Java applications designed for
+other uses like desktop apps, vehicular systems, etc. 
+````
+
+![jvmxray-architecture](https://user-images.githubusercontent.com/8450615/123871305-6bf28400-d8e8-11eb-89e5-5acf823c9702.png)
+
 # Components
 **NullSecurityManager**, Instance of the java.lang.SecurityManager that runs in the process space of your application.  Logs access to protected resources used by your application.
 
@@ -162,4 +171,4 @@ CONSOLEADAPTOR 2020-02-25 17:00:19 PST PERMISSION, n=setIO, a=, cn=java.lang.Run
 Following are some limitations of JVMXRay.
 
 **No policy enforcement support**<br/>
-JVMXRay is an information collection technology.  It's possible we may include enforcement features in the future.  For now, we are taking baby steps, build everyone's experience with event processing, then perhaps take on bigger goals.
+JVMXRay is an information collection technology.  It's possible we may include enforcement features in the future.  For now, we are taking baby steps, build everyone's experience with event processing, then perhaps take on bigger goals like future enforcement.
