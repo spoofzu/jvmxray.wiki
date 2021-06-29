@@ -25,7 +25,9 @@ The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  
 >          "et": "PACKAGE_DEFINE",
 >          "id": "3a62e1c1c91670b2-71d27040-1739cc455a5-8000",
 >          "ca": "disabled",
->          "pa": "dummypackagedefinition.jar"||
+>          "p1": "dummypackagedefinition.jar",
+>          "p2": "",
+>          "p3": ""
 >       }}
 
 | FIELD                | DESCRIPTION                                                        |
@@ -36,7 +38,9 @@ The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  
 | td   | Thread.  Thread that fired the event. |
 | et  | [org.owasp.jvmxray.event.iEvent](https://github.com/spoofzu/jvmxray/blob/master/src/org/owasp/jvmxray/event/IEvent.java) enumeration name, short name of the event type.  One of the following: ACCESS_SECURITY, ACCESS_THREAD, ACCESS_THREADGROUP, CLASSLOADER_CREATE, EXIT, FACTORY, FILE_DELETE, FILE_EXECUTE, FILE_READ, FILE_READ_WITH_CONTEXT, FILE_READ_WITH_FILEDESCRIPTOR, FILE_WRITE, FILE_WRITE_WITH_FILEDESCRIPTOR, LINK, PACKAGE_ACCESS, PACKAGE_DEFINE, PERMISSION, PERMISSION_WITH_CONTEXT, PRINT, PROPERTIES_ANY, PROPERTIES_NAMED, SOCKET_ACCEPT, SOCKET_CONNECT, SOCKET_CONNECT_WITH_CONTEXT, SOCKET_LISTEN, SOCKET_MULTICAST, SOCKET_MULTICAST_WITH_TTL. |
 | ca | Stacktrace.  Optional, stacktrace data if assigned. |
-| pa | Parameters.  Optional, 0-3 array values may be assigned, inclusive.  The array delimiters (long bar) are present whether or not an array value is assigned. |
+| p1 | Parameter 1.  Optional parameter.  Type depends upon event. |
+| p2 | Parameter 2.  Optional parameter.  Type depends upon event. |
+| p3 | Parameter 3.  Optional parameter.  Type depends upon event. |
 
 ***IMPORTANT: All JSON fields (cl, st, ts, etc) are present, even if unassigned.  All data is UTF-8 encoded unless otherwise stated.***
 
