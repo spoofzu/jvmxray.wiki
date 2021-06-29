@@ -36,20 +36,9 @@ other uses like desktop apps, vehicular systems, etc.
 
 **org.jvmxray.exception**, jvmxray exceptions.
 
-**org.jvmxray.api**, classes that provide the core jvmxray core implementation for capturing JVM events.
-
 **org.jvmxray.filters**, classes that implement filtering to limit events to those of interest.  Designers may extend this code to filter events in new ways.
 
 **org.jvmxray.util**, jvmxray utility classes for working with files, and properties, etc.
-
-**org.jvmxray.api.test** jvmxray unit-test cases.
-
-**org.jvmxray.server.test**, jvmxray test server used during unit-testing.
-
-**org.jvmxray.adaptors**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) These classes process previously captured events.  Different implementations are provided for handling events like logging to the console, event aggregation, etc.  Designers can extend these to create new adaptors like send events to your favorite SIEM or big data tools.
-
-**org.jvmxray.adaptors.util**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) Supporting code for adapters.
-
 
 # Important Files
 
