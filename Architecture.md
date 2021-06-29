@@ -1,5 +1,5 @@
 # Summary
-JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html) to monitor Java application access to protected resources.  A JVMXRay component, NullSecurityManger, is loaded into the JVM along with your application.  Generally, no user code improvements are required to use JVMXRay.  The NullSecurityManager works by extending an existing class in the Java security framework, [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html).  When your application server is started, the NullSecurityManager is loaded into your JVM via a command line switch.  Almost immediately, NullSecurityManager begins capturing security events and sending them to a centralized event server for processing.  JVMXRay decides the events to seen for processing according to user configuration as specified in [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties)
+JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html) to monitor Java application access to protected resources.  A JVMXRay security manager component like RedSecurityManger, is loaded into the JVM along with your application using a command line switch.  The feature is a standard Java core feature and should be available with most application servers.  No user code improvements are required to use basic JVMXRay features.  JVMXRay security managers capture application security events in the JVM by extending an existing class in the Java security framework, [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html).  When your application server is started, JVMXRay's security manager implementation is loaded into your JVM.  Almost immediately, JVMXRay begins capturing security events.  It's up to you how you want to handle these security events.  Send them to a centralized event server for processing or capture them locally for easy testing and debugging.  You decide the type of events and how to handle them based upon configuration you specify see,[ jvmxrayclient.properties.](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/jvmxrayclient.properties)
 
 ````
 INFORMATION
@@ -11,11 +11,15 @@ other uses like desktop apps, vehicular systems, etc.
 ![jvmxray-architecture](https://user-images.githubusercontent.com/8450615/123871305-6bf28400-d8e8-11eb-89e5-5acf823c9702.png)
 
 # Components
-**NullSecurityManager**, Instance of the java.lang.SecurityManager that runs in the process space of your application.  Logs access to protected resources used by your application.
+**NullSecurityManager**, (DEPRECATED) Instance of the java.lang.SecurityManager that runs in the process space of your application.  Logs access to protected resources used by your application.
+
+**RedSecurityManager**, Instance of the java.lang.SecurityManager that runs in the process space of your application.  Logs access to protected resources used by your application to the local file system.
+
+**WhiteSecurityManager**, Instance of the java.lang.SecurityManager that runs in the process space of your application.  Sends JSON REST events to protected resources used by your application to backend server.  The server collects events across the applications centrally.
 
 **Filter**, (In)(Ex)clude events based upon configurable criteria.  Used to shape event traffic to the most interesting events.  An unfiltered server can quickly overrun a server with resource requests so filtering is an important feature to limit events to the most relevant events defending your business interests.
 
-**jvmxray.properties**, end-user configurable properties file.
+**jvmxrayclient.properties**, end-user configurable properties file.
 
 **jvmxrayinstanceid.properties**, end-user configurable unique server identity.  The server creates a default identity at the directory specified by jvmxray.properties setting, jvmxray.event.nullsecuritymanager.directory, in the file indicated by,jvmxray.event.nullsecuritymanager.id.file.  Following is a sample file.
 >      #JVMXRay Unique Server Identity
@@ -26,40 +30,38 @@ other uses like desktop apps, vehicular systems, etc.
 
 # Package Organization
 
-**org.owasp.jvmxray.driver**, contains NullSecurityManager implementation and supporting code.
+**org.jvmxray.driver**, core implementation and supporting code.
 
-**org.owasp.jvmxray.event**, event handling framework and implementation.
+**org.jvmxray.event**, (DEPRECATED) previously included event implementation code.  No longer relevant.
 
-**org.owasp.jvmxray.exception**, jvmxray exceptions.
+**org.jvmxray.exception**, jvmxray exceptions.
 
-**org.owasp.jvmxray.api**, classes that provide the core jvmxray core implementation for capturing JVM events.
+**org.jvmxray.api**, classes that provide the core jvmxray core implementation for capturing JVM events.
 
-**org.owasp.jvmxray.filters**, classes that implement filtering to limit events to those of interest.  Designers may extend this code to filter events in new ways.
+**org.jvmxray.filters**, classes that implement filtering to limit events to those of interest.  Designers may extend this code to filter events in new ways.
 
-**org.owasp.jvmxray.util**, jvmxray utility classes for working with files, and properties, etc.
+**org.jvmxray.util**, jvmxray utility classes for working with files, and properties, etc.
 
-**org.owasp.jvmxray.api.test** jvmxray unit-test cases.
+**org.jvmxray.api.test** jvmxray unit-test cases.
 
-**org.owasp.jvmxray.server.test**, jvmxray test server used during unit-testing.
+**org.jvmxray.server.test**, jvmxray test server used during unit-testing.
 
-**org.owasp.jvmxray.adaptors**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) These classes process previously captured events.  Different implementations are provided for handling events like logging to the console, event aggregation, etc.  Designers can extend these to create new adaptors like send events to your favorite SIEM or big data tools.
+**org.jvmxray.adaptors**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) These classes process previously captured events.  Different implementations are provided for handling events like logging to the console, event aggregation, etc.  Designers can extend these to create new adaptors like send events to your favorite SIEM or big data tools.
 
-**org.owasp.jvmxray.adaptors.util**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) Supporting code for adapters.
+**org.jvmxray.adaptors.util**, (DEPRECATED, ADAPTERS NO LONGER SUPPORTED) Supporting code for adapters.
 
 
 # Important Files
 
-**[jvmxrayclient.properties](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/jvmxrayclient.properties)**, configuration settings for JVMXRay agents.  Loaded via Java command line, <code>-Djvmxray.configuration=https://host:port/</code>.
+**[jvmxrayclient.properties.](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/jvmxrayclient.properties)**, configuration settings for JVMXRay agents.  Loaded via Java command line, <code>-Djvmxray.configuration=https://host:port/</code>.
 
 **[jvmxrayserver.properties](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/src/main/resources/jvmxrayserver.properties)**, configuration settings for the JVMXRay server.  Due to the server requirements being different than client, the properties for the server are different than agents.  The server properties are loaded from the classpath.
 
 **[logback.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/logback.xml)**, configuration settings for Logback.  Only used on a server and loaded from the classpath, <code>./logback.xml</code>.
 
-**[org.owasp.jvmxray.driver.NullSecurityManager](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/java/org/owasp/jvmxray/driver/NullSecurityManager.java)**, extends java.lang.SecurityManager and captures access to privileged resources.  Loaded via a Java command line switch to JVM being monitored, <code>-Djava.security.manager=org.owasp.jvmxray.driver.NullSecurityManager</code>. 
+**[org.jvmxray.server.test.JVMXRayServletContainer](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/src/main/java/org/jvmxray/collector/JVMXRayServletContainer.java)**, Minimal implementation of J2EE container designed to support JVMXRayServlet and unit-testing on client.  All the contain code, request, response, etc are consider throwaway code to make running the servlet (a test) easy for developers.  No complex servers to setup, debugging in IDE's easier, etc.  None of the partial J2EE implementation is supported for any other purpose.
 
-**[org.owasp.jvmxray.server.test.JVMXRayServletContainer](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/src/main/java/org/owasp/jvmxray/collector/JVMXRayServletContainer.java)**, Minimal implementation of J2EE container designed to support JVMXRayServlet and unit-testing on client.  All the contain code, request, response, etc are consider throwaway code to make running the servlet (a test) easy for developers.  No complex servers to setup, debugging in IDE's easier, etc.  None of the partial J2EE implementation is supported for any other purpose.
-
-**[org.owasp.jvmxray.server.test.JVMXRayServlet](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/src/main/java/org/owasp/jvmxray/collector/JVMXRayServlet.java)**, J2EE servlet supporting features required for testing JVMXRay.  Feb 11, 2021: Today this runs within the JVMXRayServletContainer partial J2EE implementation; however, moving forward we want to package this into a WAR or similar for easy deployment on high quality and standard application servers.  These future plans are in addition to the currently supported use within JVMXRayServletContainer.  Fast and easy test durring development remains a priority.
+**[org.jvmxray.server.test.JVMXRayServlet](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/src/main/java/org/jvmxray/collector/JVMXRayServlet.java)**, J2EE servlet supporting features required for testing JVMXRay.
 
 # Properties Configuration
 JVMXRay configuration information is maintained in a Java properties file, [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties). Within the properties file System Properties and Environment variables may be used.  Variables may appear anywhere in the key or value of property keypairs.  Consider the following example setting,
@@ -67,7 +69,7 @@ JVMXRay configuration information is maintained in a Java properties file, [jvmx
 >      # jvmxray base directory.  On OSX user.home resolves to
 >      # /Users/milton
 >      jvmxray.event.nullsecuritymanager.directory=${sys:user.home}/
-When JVMXRay processes it's property file, it resolves all variables to values, and applies the settings.  If the setting exists, it's updated, and if not a new setting is added with the specified value.  Use caution to ensure keypairs are not misspelled or unpredictable operations may result.
+When JVMXRay processes its property file, it resolves all variables to values, and applies the settings.
 
 See [properties file](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) for additional details.
 
@@ -153,8 +155,9 @@ Following are the broader rules of filter behavior.
 
 # Filter Order
 1. Filters are processed in order, jvmxray.filter1-N.  When filters process events they may return 1 of 3 values, FilterAction.ALLOW, FilterAction.NEUTRAL, or FilterAction.DENY.
-2. If a FilterAction.ALLOW or FilterAction.DENY is returned by a filter, filter operations are concluded.  Filters that don't care about the message should return FilterAction.NEUTRAL to let other filters process the event.
-3. Any event that has passed through all filters, this is, FilterAction.NEUTRAL was returned by each filter then a default of FilterAction.DENY is returned and further processing on the event occurs.
+2. If a FilterAction.ALLOW or FilterAction.DENY is returned by a filter, the event will be processed or suppressed, respectively.  If your designing a filters and, after inspecting an event, you decide to let another filter continue processing on the message then your filter must return FilterAction.NEUTRAL.  A result of FilterAction.NEUTRAL provides other filters an opportunity to process the event.
+3. Any event that has passed through all filters, this is, each filter returned FilterAction.NEUTRAL.  A default action of FilterAction.ALLOW is returned and event is processed.
+Absent any matching filter assignment, the default action is to process events.  Without filter rules, all events will be processed.
 
 # Available Filters - NullFilter
 The Nullfilter performs no filtering action.  Any events specified in the events specification are handled according to the filter default specification.  For example, if the FILE_READ event and the default is ALLOW file reads will be reported.
