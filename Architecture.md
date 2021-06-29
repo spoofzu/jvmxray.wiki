@@ -53,14 +53,14 @@ other uses like desktop apps, vehicular systems, etc.
 **[org.jvmxray.server.test.JVMXRayServlet](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/src/main/java/org/jvmxray/collector/JVMXRayServlet.java)**, J2EE servlet supporting features required for testing JVMXRay.
 
 # Properties Configuration
-JVMXRay configuration information is maintained in a Java properties file, [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties). Within the properties file System Properties and Environment variables may be used.  Variables may appear anywhere in the key or value of property keypairs.  Consider the following example setting,
+Within the client/server properties files, System Properties and Environment variables may be used.  Variables may appear anywhere in the key or value of property key value pairs.  Consider the following example setting,
 >      #
 >      # jvmxray base directory.  On OSX user.home resolves to
 >      # /Users/milton
 >      jvmxray.event.nullsecuritymanager.directory=${sys:user.home}/
 When JVMXRay processes its property file, it resolves all variables to values, and applies the settings.
 
-See [properties file](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) for additional details.
+See [jvmxrayclient.properties](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/jvmxrayclient.properties) for additional details.
 
 **Example Default Properties Assignments**
 Each operating system type and software supports different settings.  The settings provided and values may be different on your server.  Check your operating system/servers documentation for additional details.  The following provides a sample of assignments on an OSX system.
