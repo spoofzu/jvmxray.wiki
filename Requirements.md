@@ -10,7 +10,7 @@ It's likely newer versions of components will work but I include some we use and
 * Network connection to server
 
 # Development environment
-* Project Java code compliance level, Java SE v9+
+* Project Java code compliance level, Java SE v9
 * Docker desktop, 3.1.0(51484), engine 20.10.2
 * JetBrains Intellij IDEA 20.3.2 (Ultimate Edition) 
 * Git 2.30.1 (Apple Git-130)
