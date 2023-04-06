@@ -82,6 +82,7 @@ SLF4J frameworks log messages using loggers that are associated with hierarchica
 
 **org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
 
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
 
 # Interoperability with Web Application Logs
 There are some general strategies for interoperability between JVMXRay logging and your web application.  Consider the following.
