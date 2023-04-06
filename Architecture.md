@@ -42,113 +42,58 @@ The hash marks indicate a Java property comment.  _cat_, is the category of the 
 **jvmxray-agent-0.0.1.jar** and **jvmxray-agent-0.0.1-jar-with-dependencies.jar**, the project produces two jars.  The first *0.0.1.jar is only the project files and the later is the project files along with SLF4J and bindings for logback.  If you want to use another SLF4J binder, for log4j2 for example, you will need to update the agents [pom.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/pom.xml) and include the bindings for log4j2 or include them in the target's classpath (e.g., your web application server).
 
 #Logging Namespace Assignments
-SLF4J frameworks log messages using loggers that are associated with hierarchical namespaces.  The namespaces are useful means to control what is logged and the disposition or handing of the message traffic.  JVMXRay makes use of the following namespace convensions when logging events.
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events** All JVMXRay events are associated with the events namespace.
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events** All JVMXRay events are associated with the events namespace.
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events** All JVMXRay events are associated with the events namespace.
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events** All JVMXRay events are associated with the events namespace.
+SLF4J frameworks log messages using loggers that are associated with hierarchical namespaces.  The namespaces are useful means to control what is logged and the disposition or handing of the message traffic.  JVMXRay makes use of the following namespace conventions when logging events.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events**, All JVMXRay events are associated with the events namespace.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.accesssecurity**, Namespace assigned to JVMXRay event type, ACCESS_SECURITY.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.accessthread**, Namespace assigned to JVMXRay event type, ACCESS_THREAD.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.accessthreadgroup**, Namespace assigned to JVMXRay event type, ACCESS_THREADGROUP.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.classloadercreate**, Namespace assigned to JVMXRay event type, CLASSLOADER_CREATE.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.exit**, Namespace assigned to JVMXRay event type, EXIT.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.factory**, Namespace assigned to JVMXRay event type, FACTORY.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.filedelete**, Namespace assigned to JVMXRay event type, FILE_DELETE.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.fileexecute**, Namespace assigned to JVMXRay event type, FILE_EXECUTE.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.fileread**, Namespace assigned to JVMXRay event type, FILE_READ.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.filereadwithcontext**, Namespace assigned to JVMXRay event type, FILE_READ_WITH_CONTEXT.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.filereadwithfiledescriptor**, Namespace assigned to JVMXRay event type, FILE_READ_WITH_FILEDESCRIPTOR.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.filewrite**, Namespace assigned to JVMXRay event type, FILE_WRITE.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.filewritewithfiledescriptor**, Namespace assigned to JVMXRay event type, FILE_WRITE_WITH_FILEDESCRIPTOR.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.link**, Namespace assigned to JVMXRay event type, LINK.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packageaccess**, Namespace assigned to JVMXRay event type, PACKAGE_ACCESS.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
 
 
+# Interoperability with Web Application Logs
+There are some general strategies for interoperability between JVMXRay logging and your web application.  Consider the following.
 
-**Example Default Properties Assignments**
-Each operating system type and software supports different settings.  The settings provided and values may be different on your server.  Check your operating system/servers documentation for additional details.  The following provides a sample of assignments on an OSX system.
->      Env, PATH=/usr/bin:/bin:/usr/sbin:/sbin
->      Env, SHELL=/bin/bash
->      Env, JAVA_MAIN_CLASS_77482=org.eclipse.jdt.internal.junit.runner.RemoteTestRunner
->      Env, SQLITE_EXEMPT_PATH_FROM_VNODE_GUARDS=/Users/milton/Library/WebKit/Databases
->      Env, USER=milton
->      Env, TMPDIR=/var/folders/zb/lw89d2ms76x75zfy_8btv4l40000gn/T/
->      Env, SSH_AUTH_SOCK=/private/tmp/com.apple.launchd.GyTYdnsqks/Listeners
->      Env, XPC_FLAGS=0x0
->      Env, JAVA_STARTED_ON_FIRST_THREAD_64836=1
->      Env, __CF_USER_TEXT_ENCODING=0x1F5:0x0:0x0
->      Env, APP_ICON_64836=../Resources/Eclipse.icns
->      Env, LOGNAME=milton
->      Env, XPC_SERVICE_NAME=org.eclipse.platform.ide.1320
->      Env, HOME=/Users/milton
->      System, gopherProxySet=false
->      System, awt.toolkit=sun.lwawt.macosx.LWCToolkit
->      System, java.specification.version=11
->      System, sun.cpu.isalist=
->      System, sun.jnu.encoding=UTF-8
->      System, java.class.path=/Users/milton/eclipse-workspace/JVMXRay/target/test-classes:/Users/milton/eclipse-workspace/JVMXRay/target/classes:/Users/milton/.m2/repository/org/owasp/security-logging-logback/1.1.6/security-logging-logback-1.1.6.jar:/Users/milton/.m2/repository/org/owasp/security-logging-common/1.1.6/security-logging-common-1.1.6.jar:/Users/milton/.m2/repository/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar:/Users/milton/.m2/repository/ch/qos/logback/logback-classic/1.2.0/logback-classic-1.2.0.jar:/Users/milton/.m2/repository/ch/qos/logback/logback-core/1.2.0/logback-core-1.2.0.jar:/Users/milton/.m2/repository/commons-codec/commons-codec/1.11/commons-codec-1.11.jar:/Users/milton/.m2/repository/javax/servlet/javax.servlet-api/4.0.1/javax.servlet-api-4.0.1.jar:/Users/milton/.m2/repository/junit/junit/4.12/junit-4.12.jar:/Users/milton/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/Applications/Eclipse.app/Contents/Eclipse/configuration/org.eclipse.osgi/636/0/.cp:/Applications/Eclipse.app/Contents/Eclipse/configuration/org.eclipse.osgi/635/0/.cp
->      System, java.vm.vendor=Oracle Corporation
->      System, sun.arch.data.model=64
->      System, java.vendor.url=http://java.oracle.com/
->      System, user.timezone=America/Los_Angeles
->      System, os.name=Mac OS X
->      System, java.vm.specification.version=11
->      System, sun.java.launcher=SUN_STANDARD
->      System, user.country=US
->      System, sun.boot.library.path=/Library/Java/JavaVirtualMachines/jdk-11.0.1.jdk/Contents/Home/lib
->      System, sun.java.command=org.eclipse.jdt.internal.junit.runner.RemoteTestRunner -version 3 -port 63090 -testLoaderClass org.eclipse.jdt.internal.junit4.runner.JUnit4TestLoader -loaderpluginname org.eclipse.jdt.junit4.runtime -classNames org.owasp.jvmxray.api.test.NullSecurityManagerTest
->      System, http.nonProxyHosts=local|*.local|169.254/16|*.169.254/16
->      System, jdk.debug=release
->      System, sun.cpu.endian=little
->      System, user.home=/Users/milton
->      System, user.language=en
->      System, java.specification.vendor=Oracle Corporation
->      System, java.version.date=2018-10-16
->      System, java.home=/Library/Java/JavaVirtualMachines/jdk-11.0.1.jdk/Contents/Home
->      System, file.separator=/
->      System, java.vm.compressedOopsMode=Zero based
->      System, line.separator=
->      System, java.specification.name=Java Platform API Specification
->      System, java.vm.specification.vendor=Oracle Corporation
->      System, java.awt.graphicsenv=sun.awt.CGraphicsEnvironment
->      System, sun.management.compiler=HotSpot 64-Bit Tiered Compilers
->      System, ftp.nonProxyHosts=local|*.local|169.254/16|*.169.254/16
->      System, java.runtime.version=11.0.1+13-LTS
->      System, user.name=milton
->      System, path.separator=:
->      System, os.version=10.15.6
->      System, java.runtime.name=Java(TM) SE Runtime Environment
->      System, file.encoding=UTF-8
->      System, java.vm.name=Java HotSpot(TM) 64-Bit Server VM
->      System, java.vendor.version=18.9
->      System, java.vendor.url.bug=http://bugreport.java.com/bugreport/
->      System, java.io.tmpdir=/var/folders/zb/lw89d2ms76x75zfy_112321gn/T/
->      System, java.version=11.0.1
->      System, user.dir=/Users/milton/eclipse-workspace/JVMXRay
->      System, os.arch=x86_64
->      System, java.vm.specification.name=Java Virtual Machine Specification
->      System, java.awt.printerjob=sun.lwawt.macosx.CPrinterJob
->      System, sun.os.patch.level=unknown
->      System, java.library.path=/Users/milton/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.
->      System, java.vendor=Oracle Corporation
->      System, java.vm.info=mixed mode
->      System, java.vm.version=11.0.1+13-LTS
->      System, sun.io.unicode.encoding=UnicodeBig
->      System, java.class.version=55.0
->      System, socksNonProxyHosts=local|*.local|169.254/16|*.169.254/16
+**JVMXRay shares your web application logs**, to log JVMXRay events using your current logging framework you need to know what framework your web application is using and include the SLF4J binders for your logging framework.  This will ensure JVMXRay uses your logging framework.  Keep in mind the log configuration file for JVMXRay will be your web applications log configuration file.
 
-# Filter Property Configuration
-Following are the broader rules of filter behavior.
-1. Filters are processed in order, *jvmxray.filterN*, where *N* is 1-500.
-2. Each filter property will have one and only one events property, *jvmxray,filterN.events*.  These are the events that are assigned to filter.  Events types are provided in [Events & Metadata] (https://github.com/spoofzu/jvmxray/wiki/Events-&-Metadata).  Events are unique and must be assigned to a single filter.  
-3.  Each filter property will have one and only one class property, *jvmxray,filterN.class*.  The event property will match the fully qualified classname of the filter desired.  These filters are loaded by reflection so you can design your own.  Each event type as provided in [Events & Metadata]
-4.  Each filter property will have one and only one stacktrace property, *jvmxray,filterN.stacktrace*.  Acceptable values for stacktrace are: NONE, LIMITED, SOURCEPATH, or FULL.  Only one value may be assigned per each filter.  Ok, for different filters to have different stractrace assignments.  For example, it's likely most filtered will be assigned NONE and filters of interested FULL.
-5.  Each filter property will have one and only one default property, *jvmxray,filterN.default*.  The default is 1 of 3 values, FilterAction.ALLOW, FilterAction.NEUTRAL, or FilterAction.DENY.  The meaning of this value is dependent upon the filter.
+**JVMXRay logs are separate and distinct from web application logs**, to keep JVMXRay event logs separate from your web applications logs you need to know the logging framework your web application uses and configure JVMXRay to use another framework.  The dependencies (jars) can included in the classpath of your server or included in a maven jar with dependencies file, (e.g., jvmxray-agent-0.0.1-jar-with-dependencies.jar).  The JVMXRay agent builds two jars one without dependencies and one with logback dependencies.  If you want to use a different logging platform than logback you will need to construct your own mavin include with the proper SLF4J binders for the logging platform you choose.
 
-# Filter Order
-1. Filters are processed in order, jvmxray.filter1-N.  When filters process events they may return 1 of 3 values, FilterAction.ALLOW, FilterAction.NEUTRAL, or FilterAction.DENY.
-2. If a FilterAction.ALLOW or FilterAction.DENY is returned by a filter, the event will be processed or suppressed, respectively.  If your designing a filters and, after inspecting an event, you decide to let another filter continue processing on the message then your filter must return FilterAction.NEUTRAL.  A result of FilterAction.NEUTRAL provides other filters an opportunity to process the event.
-3. Any event that has passed through all filters, this is, each filter returned FilterAction.NEUTRAL.  A default action of FilterAction.ALLOW is returned and event is processed.
-Absent any matching filter assignment, the default action is to process events.  Without filter rules, all events will be processed.
+# Considerations & Limitations
 
-# Available Filters - NullFilter
-The Nullfilter performs no filtering action.  Any events specified in the events specification are handled according to the filter default specification.  For example, if the FILE_READ event and the default is ALLOW file reads will be reported.
+Following are some considerations and limitations of JVMXRay.
 
-# Available Filters - StringFilter
-StringFilter builds upon the features of NullFilter but also includes some filtering capabilities.  3 filtering features are provided, *startswith*, for matching against the start of strings.  *endswith*, for matching the ends of strings.  *matches*, for matching on Java Regular Expressions.  Criteria are optional and processed in order, *jvmxray.filterN.startswithC*.  Where *C* is a number from 1 to 100. For more information about filtering criteria see the method notes with [java.lang.String](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/String.html#matches(java.lang.String)). Finally, an optional filter criteria specifies an event field for the criteria.  The number of fields available depend upon the event type but they may be visually identified by the type of event as in the following sample event,
+**No policy enforcement support**, JVMXRay is an information collection technology.  It's possible we may include enforcement features in the future.  For now, we are taking baby steps, build everyone's experience with event processing, then perhaps take on bigger goals like future enforcement.
 
-```
-CONSOLEADAPTOR 2020-02-25 17:00:19 PST PERMISSION, n=setIO, a=, cn=java.lang.RuntimePermission
-``` 
-
-# Limitations
-
-Following are some limitations of JVMXRay.
-
-**No policy enforcement support**<br/>
-JVMXRay is an information collection technology.  It's possible we may include enforcement features in the future.  For now, we are taking baby steps, build everyone's experience with event processing, then perhaps take on bigger goals like future enforcement.
+**java.lang.SecurityManager deprecation**, The Java team has announced the deprecation and someday the removal of SecurityManager.  Currently, JVMXRay uses Java SecurityManager as a means to gather security event data for logging.  At the time of this writing, only the latest versions of Java SE generate a warning in logs when SecurityManager used.  Eventually, SecurityManager will be removed but it's likely many years down the road. Even so, there are alternative migration paths available.  For more information see the following, [JEP 411](https://openjdk.org/jeps/411) and [New candidate JEP: 411: Deprecate the Security Manager for Removal](https://mail.openjdk.org/pipermail/security-dev/2021-April/025486.html)
