@@ -24,6 +24,7 @@ and how it integrates into existing logging technology.
 >   #Mon Mar 27 20:42:22 CDT 2023<br/>
 >   cat=unit-test<br/>
 >   aid=045db2423ef7485e-40573590-18725e16a5e-8000<br/>
+
 The hash marks indicate a Java property comment.  _cat_, is the category of the agent.  In this case, I've selected "unit-test".  It's sometimes handy to handle unit test, test, and production environments differently when reporting.  _aid_, is the application id, which is the unique identity assigned to the agent upon initialization.  If the file is deleted for any reason, a new identity and file will be created.
 
 # Package Organization
@@ -38,11 +39,12 @@ The hash marks indicate a Java property comment.  _cat_, is the category of the 
 
 # Important Files
 
-**[logback-src.xml](https://github.com/spoofzu/jvmxray/tree/master/jvmxray-agent/src/main/resources/logback-src.xml)** and [log4j2-src.xml](https://github.com/spoofzu/jvmxray/tree/master/jvmxray-agent/src/main/resources/log4j2-src.xml)**, two sample configurations for popular frameworks Logback and Log4j2.  Note: these files have been renamed so as not to be accidently loaded at runtime.  It's recommended to copy the desired file to a place in your classpath and rename appropriately (e.g., logback.xml, log4j2.xml).
+**[logback-src.xml](https://github.com/spoofzu/jvmxray/tree/master/jvmxray-agent/src/main/resources/logback-src.xml)** and **[log4j2-src.xml](https://github.com/spoofzu/jvmxray/tree/master/jvmxray-agent/src/main/resources/log4j2-src.xml)**, two sample configurations for popular frameworks Logback and Log4j2.  Note: these files have been renamed so as not to be accidently loaded at runtime.  It's recommended to copy the desired file to a place in your classpath and rename appropriately (e.g., logback.xml, log4j2.xml).
 
 **jvmxray-agent-0.0.1.jar** and **jvmxray-agent-0.0.1-jar-with-dependencies.jar**, the project produces two jars.  The first *0.0.1.jar is only the project files and the later is the project files along with SLF4J and bindings for logback.  If you want to use another SLF4J binder, for log4j2 for example, you will need to update the agents [pom.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/pom.xml) and include the bindings for log4j2 or include them in the target's classpath (e.g., your web application server).
 
-#Logging Namespace Assignments
+# Logging Namespace Assignments
+
 SLF4J frameworks log messages using loggers that are associated with hierarchical namespaces.  The namespaces are useful means to control what is logged and the disposition or handing of the message traffic.  JVMXRay makes use of the following namespace conventions when logging events.
 
 **org.jvmxray.agent.driver.jvmxraysecuritymanager.events**, All JVMXRay events are associated with the events namespace.
@@ -99,7 +101,27 @@ SLF4J frameworks log messages using loggers that are associated with hierarchica
 
 **org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketmulticastwithttl**, Namespace assigned to JVMXRay event type, SOCKET_MULTICAST_WITH_TTL.
 
+# Event Content and Filtering
+
+Armed with an understanding of the namespace assignments it's possible to avoid logging events outside of requirements as well as handle some types of events differently than others. For example, when logging at low levels like _debug_ more information is produced in logs and than web logging at _error_ for example.  This is also true when logging with JVMXRay but specifically,
+
+**DEBUG**, **INFO**, When logging events at INFO and DEBUG events include additional metadata like the classname, line number of the code where the event was generated, file name where class was loaded, and more.  Creating these stackframes incurs some performance impact on the system so you should configure these levels sparingly to events of interest or catching outliers.  Stackframes are are multi-line events where each level of the stackframe is a distinct log message where the MDC identifies the event id and stackframe index. 
+
+**WARN**, Events log at WARN include only the primary event metadata.  No stackframe or optional event metadata.
+
+**ERROR**, No events or metadata are logged.
+
+To suppress an event type like PERMISSION for example, the following could be included in your log4j2.xml to exclude PERMISSION types.
+
+```
+   <!-- SUPPRESS NOISY PERMISSIONS FOR THE MOMENT. -->
+   <Logger name="org.jvmxray.agent.driver.jvmxraysecuritymanager.events.permission" additivity="false" level="OFF">
+      <AppenderRef ref="NO-OP" />
+   </Logger>
+```
+
 # Interoperability with Web Application Logs
+
 There are some general strategies for interoperability between JVMXRay logging and your web application.  Consider the following.
 
 **JVMXRay shares your web application logs**, to log JVMXRay events using your current logging framework you need to know what framework your web application is using and include the SLF4J binders for your logging framework.  This will ensure JVMXRay uses your logging framework.  Keep in mind the log configuration file for JVMXRay will be your web applications log configuration file.
