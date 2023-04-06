@@ -20,10 +20,10 @@ and how it integrates into existing logging technology.
 **log4j2.xml and logback.xml**, Standard logging platform configuration files used by log4j to configure the scope and depth of events to monitor.
 
 **jvmxrayinstanceid.properties**, end-user configurable unique server identity.  The server creates a default identity at the directory specified by jvmxray.properties setting.  Following is a sample file.
->   #JVMXRay Unique Agent Identity
->   #Mon Mar 27 20:42:22 CDT 2023
->   cat=unit-test
->   aid=045db2423ef7485e-40573590-18725e16a5e-8000
+>   #JVMXRay Unique Agent Identity<br/>
+>   #Mon Mar 27 20:42:22 CDT 2023<br/>
+>   cat=unit-test<br/>
+>   aid=045db2423ef7485e-40573590-18725e16a5e-8000<br/>
 The hash marks indicate a Java property comment.  _cat_, is the category of the agent.  In this case, I've selected "unit-test".  It's sometimes handy to handle unit test, test, and production environments differently when reporting.  _aid_, is the application id, which is the unique identity assigned to the agent upon initialization.  If the file is deleted for any reason, a new identity and file will be created.
 
 # Package Organization
