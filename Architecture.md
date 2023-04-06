@@ -4,7 +4,8 @@ JVMXRay is a technology that's useful to monitor application activities to prote
 
 ````
 INFORMATION
-The following diagram shows how JVMXRay fits into a web application and how it integrates into existing logging technology.
+The following diagram shows how JVMXRay fits into a web application
+and how it integrates into existing logging technology.
 ````
 
 ![jvmxrayarchitecture](https://user-images.githubusercontent.com/8450615/230442589-40579b2a-977a-49f6-b84a-9fe764e087e6.jpg)
@@ -78,11 +79,25 @@ SLF4J frameworks log messages using loggers that are associated with hierarchica
 
 **org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.permission**, Namespace assigned to JVMXRay event type, PERMISSION.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.permissionwithcontext**, Namespace assigned to JVMXRay event type, PERMISSION_WITH_CONTEXT.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.print**, Namespace assigned to JVMXRay event type, PRINT.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.propertiesany**, Namespace assigned to JVMXRay event type, PROPERTIES_ANY.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.propertiesnamed**, Namespace assigned to JVMXRay event type, PROPERTIES_NAMED.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketaccept**, Namespace assigned to JVMXRay event type, SOCKET_ACCEPT.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketconnect**, Namespace assigned to JVMXRay event type, SOCKET_CONNECT.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketconnectwithcontext**, Namespace assigned to JVMXRay event type, SOCKET_CONNECT_WITH_CONTEXT.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketmulticast**, Namespace assigned to JVMXRay event type, SOCKET_MULTICAST.
+
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketmulticastwithttl**, Namespace assigned to JVMXRay event type, SOCKET_MULTICAST_WITH_TTL.
 
 # Interoperability with Web Application Logs
 There are some general strategies for interoperability between JVMXRay logging and your web application.  Consider the following.
