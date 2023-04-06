@@ -1,68 +1,54 @@
-**TODO: FYI, TO BE UPDATED 4/5/2023**
 
 # Summary
-JVMXRay functionality extends [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html) to monitor Java application access to protected resources.  A JVMXRay security manager component like RedSecurityManger, is loaded into the JVM along with your application using a command line switch.  The feature is a standard Java core feature and should be available with most application servers.  No user code improvements are required to use basic JVMXRay features.  JVMXRay security managers capture application security events in the JVM by extending an existing class in the Java security framework, [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html).  When your application server is started, JVMXRay's security manager implementation is loaded into your JVM.  Almost immediately, JVMXRay begins capturing security events.  It's up to you how you want to handle these security events.  Send them to a centralized event server for processing or capture them locally for easy testing and debugging.  You decide the type of events and how to handle them based upon configuration you specify see,[ jvmxrayclient.properties.](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/jvmxrayclient.properties)
+JVMXRay is a technology that's useful to monitor application activities to protected resources.  As the application access protected resources (files, sockets, packages, system properties, etc) JVMXRay is watching.  When an event occurs various metadata about the event is put into a log message and sent using SLF4J.  SLF4j is a lightweight logging facade that allows JVMXRay logs to be integrated with your current application logs or alternatively capture events distinctly to separate from application logs.  Since JVMXRay uses SLF4J you can bind to popular logging frameworks you probably already have experience using like log4j, log4j2, logback, and Java logging.  Like any logging system is easy to bring a system to it's knees by logging too much detail.  To capture the appropriate amount of log traffic JVMXRay makes use of available features in logging frameworks like assigning events to namespaces for easy handling and message priorities; for example, want to see more event data log events at DEBUG and INFO.  Want to see less metadata for your events? Log at higher levels like WARN or ERROR.  All familiar concepts and challenges to staff that tune application logging today.  Generally, anything your use to doing with your existing log messages you can likely do with events from JVMXRay since an event is a log message.
 
 ````
 INFORMATION
-JVMXRay diagram shows a general arrangement of the components and typical use.  JVMXRay may be
-used with web applications, as show, but it can be used with Java applications designed for
-other uses like desktop apps, vehicular systems, etc. 
+The following diagram shows how JVMXRay fits into a web application and how it integrates into existing logging technology.
 ````
 
-![jvmxray-architecture](https://user-images.githubusercontent.com/8450615/123871305-6bf28400-d8e8-11eb-89e5-5acf823c9702.png)
+![jvmxrayarchitecture](https://user-images.githubusercontent.com/8450615/230442589-40579b2a-977a-49f6-b84a-9fe764e087e6.jpg)
 
 # Components
-**NullSecurityManager**, (DEPRECATED) Instance of the java.lang.SecurityManager that runs in the process space of your application.  Logs access to protected resources used by your application.
+**Injector**, The injector deploys a code package (e.g., agent) into a target process based on, PID or PID file.
 
-**RedSecurityManager**, Instance of the java.lang.SecurityManager that runs in the process space of your application.  Logs access to protected resources used by your application to the local file system.
+**JVMXRay agent**, Agent injected dynamically into a target process (by the injector). Sets up the code for monitoring.
 
-**WhiteSecurityManager**, Instance of the java.lang.SecurityManager that runs in the process space of your application.  Sends JSON REST events to protected resources used by your application to backend server.  The server collects events across the applications centrally.
+**JVMXRay deployment package**, Code package for monitoring a Java applications access to protected resources.  Most often this is a web server but it could by any JVM it's desired to monitor.
 
-**Filter**, (In)(Ex)clude events based upon configurable criteria.  Used to shape event traffic to the most interesting events.  An unfiltered server can quickly overrun a server with resource requests so filtering is an important feature to limit events to the most relevant events defending your business interests.
+**log4j2.xml and logback.xml**, Standard logging platform configuration files used by log4j to configure the scope and depth of events to monitor.
 
-**jvmxrayclient.properties**, end-user configurable properties file.
-
-**jvmxrayinstanceid.properties**, end-user configurable unique server identity.  The server creates a default identity at the directory specified by jvmxray.properties setting, jvmxray.event.nullsecuritymanager.directory, in the file indicated by,jvmxray.event.nullsecuritymanager.id.file.  Following is a sample file.
->      #JVMXRay Unique Server Identity
->      #Wed Jul 29 15:49:39 PDT 2020
->      id=3a62e1c1c91670b2-71d27040-1739cc455a5-8000
-
-**JVMXrayServletContainer** Minimal implementation of J2EE container designed to support JVMXRayServlet and unit-testing on client.
+**jvmxrayinstanceid.properties**, end-user configurable unique server identity.  The server creates a default identity at the directory specified by jvmxray.properties setting.  Following is a sample file.
+>   #JVMXRay Unique Agent Identity
+>   #Mon Mar 27 20:42:22 CDT 2023
+>   cat=unit-test
+>   aid=045db2423ef7485e-40573590-18725e16a5e-8000
+The hash marks indicate a Java property comment.  _cat_, is the category of the agent.  In this case, I've selected "unit-test".  It's sometimes handy to handle unit test, test, and production environments differently when reporting.  _aid_, is the application id, which is the unique identity assigned to the agent upon initialization.  If the file is deleted for any reason, a new identity and file will be created.
 
 # Package Organization
 
-**org.jvmxray.driver**, core implementation and supporting code.
+**org.jvmxray.agent.driver**, Core agent implementation and supporting code.
 
-**org.jvmxray.event**, (DEPRECATED) previously included event implementation code.  No longer relevant.
+**org.jvmxray.agent.event**, Agent event metadata POJO.
 
-**org.jvmxray.exception**, jvmxray exceptions.
+**org.jvmxray.agent.ui**, User interface for the agent debug feature.
 
-**org.jvmxray.filters**, classes that implement filtering to limit events to those of interest.  Designers may extend this code to filter events in new ways.
-
-**org.jvmxray.util**, jvmxray utility classes for working with files, and properties, etc.
+**org.jvmxray.util**, JVMXRay utility classes for working with files, and properties, etc.
 
 # Important Files
 
-**[jvmxrayclient.properties.](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/jvmxrayclient.properties)**, configuration settings for JVMXRay agents.  Loaded via Java command line, <code>-Djvmxray.configuration=https://host:port/</code>.
+**[logback-src.xml](https://github.com/spoofzu/jvmxray/tree/master/jvmxray-agent/src/main/resources/logback-src.xml)** and [log4j2-src.xml](https://github.com/spoofzu/jvmxray/tree/master/jvmxray-agent/src/main/resources/log4j2-src.xml)**, two sample configurations for popular frameworks Logback and Log4j2.  Note: these files have been renamed so as not to be accidently loaded at runtime.  It's recommended to copy the desired file to a place in your classpath and rename appropriately (e.g., logback.xml, log4j2.xml).
 
-**[jvmxrayserver.properties](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/src/main/resources/jvmxrayserver.properties)**, configuration settings for the JVMXRay server.  Due to the server requirements being different than client, the properties for the server are different than agents.  The server properties are loaded from the classpath.
+**jvmxray-agent-0.0.1.jar** and **jvmxray-agent-0.0.1-jar-with-dependencies.jar**, the project produces two jars.  The first *0.0.1.jar is only the project files and the later is the project files along with SLF4J and bindings for logback.  If you want to use another SLF4J binder, for log4j2 for example, you will need to update the agents [pom.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/pom.xml) and include the bindings for log4j2 or include them in the target's classpath (e.g., your web application server).
 
-**[logback.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/logback.xml)**, configuration settings for Logback.  Only used on a server and loaded from the classpath, <code>./logback.xml</code>.
+#Logging Namespace Assignments
+SLF4J frameworks log messages using loggers that are associated with hierarchical namespaces.  The namespaces are useful means to control what is logged and the disposition or handing of the message traffic.  JVMXRay makes use of the following namespace convensions when logging events.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events** All JVMXRay events are associated with the events namespace.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events** All JVMXRay events are associated with the events namespace.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events** All JVMXRay events are associated with the events namespace.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events** All JVMXRay events are associated with the events namespace.
 
-**[org.jvmxray.server.test.JVMXRayServletContainer](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/src/main/java/org/jvmxray/collector/JVMXRayServletContainer.java)**, Minimal implementation of J2EE container designed to support JVMXRayServlet and unit-testing on client.  All the contain code, request, response, etc are consider throwaway code to make running the servlet (a test) easy for developers.  No complex servers to setup, debugging in IDE's easier, etc.  None of the partial J2EE implementation is supported for any other purpose.
 
-**[org.jvmxray.server.test.JVMXRayServlet](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-collector/src/main/java/org/jvmxray/collector/JVMXRayServlet.java)**, J2EE servlet supporting features required for testing JVMXRay.
-
-# Properties Configuration
-Within the client/server properties files, System Properties and Environment variables may be used.  Variables may appear anywhere in the key or value of property key value pairs.  Consider the following example setting,
->      #
->      # jvmxray base directory.  On OSX user.home resolves to
->      # /Users/milton
->      jvmxray.event.nullsecuritymanager.directory=${sys:user.home}/
-When JVMXRay processes its property file, it resolves all variables to values, and applies the settings.
-
-See [jvmxrayclient.properties](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/jvmxrayclient.properties) for additional details.
 
 **Example Default Properties Assignments**
 Each operating system type and software supports different settings.  The settings provided and values may be different on your server.  Check your operating system/servers documentation for additional details.  The following provides a sample of assignments on an OSX system.
