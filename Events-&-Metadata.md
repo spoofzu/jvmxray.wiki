@@ -1,63 +1,26 @@
-**TODO: FYI, TO BE UPDATED 4/5/2023**
+**UPDATING IN PROCESS Apr 13, 2023**
 
-Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by Oracle and specifications.
+Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by Java documentation.
 
+# Anatomy of a logged JVMXRay event
+JVMXRay events are two part, 1) the primary event.  2) stacktrace data related to the event.
+
+Event log message format
 ```
-INFORMATION
-Third party client/server software implementations are
-not currently supported.  JVMXRay agents are designed
-to communicate only to JVMXRay services. It's not our
-desire to limit creativity but instead focus our
-finite resources on this project.
-```
-
-# Anatomy of a JVMXRay Event
-The internal representation of an event is the org.owasp.jvmxray.event.iEvent.  Events are represented in JSON when sent to the server.  Events, around 30 different types, are supported like the following JSON example.
->       {"ievent": { 
->          "cl": "org.owasp.jvmxray.event.SocketPackageDefineDAO",
->          "st": "-1",
->          "ts": "1600458702416",
->          "td": "main-1",
->          "et": "PACKAGE_DEFINE",
->          "id": "3a62e1c1c91670b2-71d27040-1739cc455a5-8000",
->          "ca": "disabled",
->          "p1": "dummypackagedefinition.jar",
->          "p2": "",
->          "p3": ""
->       }}
-
-| FIELD                | DESCRIPTION                                                        |
-| :-------------             | :------------------------------------------------------------------- |
-| cl           | Class name.  Implementation class for event. |
-| st            | State.  Reserved for future use. -1 assigned by default.  |
-| ts   | Timestamp.  Timestamp on the client when event was fired. |
-| td   | Thread.  Thread that fired the event. |
-| et  | [org.owasp.jvmxray.event.iEvent](https://github.com/spoofzu/jvmxray/blob/master/src/org/owasp/jvmxray/event/IEvent.java) enumeration name, short name of the event type.  One of the following: ACCESS_SECURITY, ACCESS_THREAD, ACCESS_THREADGROUP, CLASSLOADER_CREATE, EXIT, FACTORY, FILE_DELETE, FILE_EXECUTE, FILE_READ, FILE_READ_WITH_CONTEXT, FILE_READ_WITH_FILEDESCRIPTOR, FILE_WRITE, FILE_WRITE_WITH_FILEDESCRIPTOR, LINK, PACKAGE_ACCESS, PACKAGE_DEFINE, PERMISSION, PERMISSION_WITH_CONTEXT, PRINT, PROPERTIES_ANY, PROPERTIES_NAMED, SOCKET_ACCEPT, SOCKET_CONNECT, SOCKET_CONNECT_WITH_CONTEXT, SOCKET_LISTEN, SOCKET_MULTICAST, SOCKET_MULTICAST_WITH_TTL. |
-| ca | Stacktrace.  Optional, stacktrace data if assigned. |
-| p1 | Parameter 1.  Optional parameter.  Type depends upon event. |
-| p2 | Parameter 2.  Optional parameter.  Type depends upon event. |
-| p3 | Parameter 3.  Optional parameter.  Type depends upon event. |
-
-```
-INFORMATION
-All JSON fields (cl, st, ts, etc) are always present, even if unassigned.  
-All data is UTF-8 encoded unless otherwise indicated.
+Enum,       String,   String,         String,   String,      String,      String
+EVENT TYPE | EVENT ID | APPLICATION ID | CATEGORY | PARAMETER 1 | PARAMETER 2 | PARAMETER 3
 ```
 
-# Supported JVMXRay End-Points
-
-| END-POINT                | DESCRIPTION                                                        |
-| :-------------             | :------------------------------------------------------------------- |
-| /api/status/           | Supported methods: GET, POST.  Returns an HTML page suitable for display in a web browser.  Intended as a support tool to assess JVMXRay loading on the server.  No additional parameters supported.  Example: https://localhost:9123/api/status/ |
-| /api/event/           | Supported methods: GET, POST.  Log an event.  No additional parameters supported.  Example: https://localhost:9123/api/event/ |
-| /api/echo/           | Supported methods: GET, POST.  Functionally equivalent to /api/event/ with two exceptions, 1) echoes the received event received in the response, 2) includes a time in milliseconds representing the elapsed time from event creation to when the event was received by the server.  The end-point is used along with /api/status/ to assess performance.  No additional parameters supported.  Example: https://localhost:9123/api/status/ |
-| /api/config/           | Supported methods: GET, POST.  Return [jvmxray.properties](https://github.com/spoofzu/jvmxray/blob/master/src/jvmxray.properties) configuration to client.  Note Feb 10, 2021, In the near future per agent configuration is supported.  Per agent configuration is useful when you want Production agents to have different configuration then agents on back office systems, etc.  |
-| /api/logon/           | (FUTURE) Supported methods: GET, POST.  Authenticate client to server. |
-| /api/logoff/           | (FUTURE) Supported methods: GET, POST.  Logoff and release session. |
-
+Stackframes associated with an event
 ```
-IMPORTANT
-At present moment, all end-points are unauthenticated.  This will be improved in the future.
+Str Constant     Number,        String,      String,    String,          String,    String,           String,    String,     String,     String,      Number,       String,     String,         Boolean
+"STACKFRM" |     STACK DEPTH  | EVENT TYPE | EVENT ID | APPLICATION ID | CATEGORY | CLS LOADER NAME | CLS NAME | METHOD NM | MODULE NM | MODULE VER | LINE NUMBER | FILE NAME | FILE LOCATION | IS NATIVE METHOD
+```
+
+An now a couple of real messages.  The first is a primary event type then the following is the first frame of a multi-frame stack trace.
+```
+2023.04.13 at 15:57:49 CDT | fileexecute | {version=0.1} |  WARN | FILE_EXECUTE | 6d1d8b38cf8192e8-3fe124b8-1877c690103-7ff9 | 045db2423ef7485e-40573590-18725e16a5e-8000 | unit-test | cd . |  | 
+2023.04.13 at 15:57:49 CDT | fileexecute | {version=0.1} | DEBUG | STACKFRM | 0 | FILE_EXECUTE | 6d1d8b38cf8192e8-3fe124b8-1877c690103-7ff9 | 045db2423ef7485e-40573590-18725e16a5e-8000| unit-test | primordial | java.lang.Thread | getStackTrace | java.base | 19.0.2 | Thread.java | 2550 | codesource null | false
 ```
 
 # JVMXRay Event Types
