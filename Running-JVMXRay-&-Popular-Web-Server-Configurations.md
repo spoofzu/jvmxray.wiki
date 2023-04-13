@@ -1,6 +1,6 @@
 
 Following are general instructions to run JVMXRay under any Java application or Java application server.<br/>
-1) Get JVMXray code.  First build JVMXRay from source (or download the binary), [details](https://github.com/spoofzu/jvmxray/wiki/Make-JVMXRay-Distribution-From-Source).<br/>
+1) Get JVMXray code.  First build JVMXRay from source (or download the binary), [details](https://github.com/spoofzu/jvmxray/wiki/Download-&-Create-Binaries-From-Source).<br/>
 2) CD to the JVMXRay project root (e.g., ~/github/jvmxray).<br/>
 >      cd ~/github/jvmxray
 3) Copy JVMXRay jar to the web application server classpath (or edit classpath to find jar). The project source as configured offers two options, 
