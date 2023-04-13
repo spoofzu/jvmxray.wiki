@@ -1,42 +1,40 @@
 
-Following are general instructions to run JVMXRay under any Java application or Java application server.<br/>
-1) Get JVMXray code.  First build JVMXRay from source (or download the binary), [details](https://github.com/spoofzu/jvmxray/wiki/Download-&-Create-Binaries-From-Source).<br/>
-2) CD to the JVMXRay project root (e.g., ~/github/jvmxray).<br/>
->      cd ~/github/jvmxray
-3) Copy JVMXRay jar to the web application server classpath (or edit classpath to find jar). The project source as configured offers two options, 
-JVMXRay code without dependencies, 'jvmxray-agent-0.0.1.jar'.
-JVMXRay code with dependencies, 'jvmxray-agent-0.0.1-jar-with-dependencies.jar'
-Keep in mind when injecting the agent into another process that the target process needs all the correct dependencies to run the agent, and the security manager payload, you inject.  So if you want to run log4j2; for example, you will need to change the agent project maven includes and remove the logback files, add your log4j2 files, the slf4j bindings for log4j2, and rebuild the jars.<br/>
-4) Run the injector tool from intellij or the cli in the usual way.  Following is an example command line configuration.
->      java org.jvmxray.agent.driver.jvmxrayinjector -pid=345 -agentpayload=/Users/milton/github/jvmxray/jvmxray-agent/target/jvmxray-agent-0.0.1-jar-with-dependencies.jar -agentLoggingFramework=logback
-Following are the command line settings from the injector tool.
+Following are general instructions to run JVMXRay under any Java application or Java application server.
+
+1) **Determine your project logging requirements and goals.** JVMXRay monitors apps by injecting code into a target running process, usually a running web server.  This means it's likely your web app has already selected the logging framework and initialized it. For JVMXRay's purposes you need to decide, 1) do you want JVMXRay's events to be included in your web application logs, 2) or should JVMXRay's logs be distinct.  I prefer separate logs but you may desire to integrate the JVMXRay event logs into your existing centralized logging solution. 
+
+2) **Determine agent dependencies based on requirements.** If JVMXRay is logging to the existing server then it's likely you need only the SLF4J binaries.  Alternatively, if you need log4j2 support projects dependencies jar includes both SLF4J and log4j2.  Regardless, JVMXRay is an SLF4J compliant event logging library.  For assistance in determining dependencies based on your requirements see the [SLF4J Manual](https://www.slf4j.org/manual.html).
+
+3) **Update logging configs.** If you integrate JVMXRay into your applications logging you will need to update your logging configs accordingly.  Alternatively, if your logging your event traffic distinctly you may use a separate configuration.  The [SLF4J Manual](https://www.slf4j.org/manual.html) is helpful here as well.  If your running the demo the included configuration will work, resources/log4j2.xml.
+
+4) **Obtain PID for target process.** You can do this a number of ways depending on your platform.  The injector tool jvmxrayinjector includes a parameter to pass the PID number or a PID file common on *NIX systems.  Normally, the jvmxrayinjector runs headless for server compatibility; however, for hands on IDE debug sessions there is a GUI mode you can use to identify processes, supported server types, etc.
+
+5) **Use the injector and your target PID to deploy monitoring on your app** The injector provides various command line options.
 ```
-usage: jvmxrayinjector
- -ap,--agentpayload <JAR FILE>                JAR FILE is the agent
-                                              payload to inject for
-                                              jvmxray monitoring.
- -du,--debugui                                The debug UI is useful for
-                                              initial setup and tool
-                                              development in Integrated
-                                              Development Environments.
- -f,--pidfile <PID FILE>                      PID FILE specifies the fully
-                                              qualified file name
-                                              containing a target PID to
-                                              inject jvmxray monitoring.
- -h,--help <COMMAND>                          Specifies the list of the
-                                              available commands or type
-                                              'help COMMAND' for detailed
-                                              information.
- -i,--pid <PID VALUE>                         PID VALUE specifies target
-                                              process id to inject jvmxray
-                                              monitoring.
- -l,--agentLoggingFramework <LOG FRAMEWORK>   LOG FRAMEWORK is the agent
-                                              logging framework selection
-                                              for jvmxray event logging.
-                                              The options are 'log4j2' or
-                                              'logback'.  The default is
-                                              logback.
+ -ab,--agentbasepath <PATH>      Base path used by the agent.
+ -ap,--agentpayload <JAR FILE>   Path to the agent payload JAR file.
+ -du,--debugui                   Open the debug UI.
+ -f,--pidfile <PID FILE>         Path to the file containing the PID of
+                                 the target process.
+ -h,--help
+ -i,--pid <PID VALUE>            PID of the target process.
 ```
-The tool is designed to run in headless configuration for compatibility with scripted installs.  However, the tool also includes a desktop GUI interface for hands-on debug/configuration sessions.  The debug option enables the UI.  The tool shows injectable targets for testing sessions.
+Typical command line option combinations depending feature.
+
+Passing PID number directly
+```
+java -classpath yourdeploymentjar.jar org.jvmxray.agent.driver.jvmxrayinjector --pid=1234 --agentbasepath=/Users/milton/jvmxray-agent/ --agentpayload=/Users/milton/github/jvmxray/jvmxray-agent/target/jvmxray-agent-0.0.1-jar-with-dependencies.jar
+```
+
+Passing PID indirectly via a PID file
+```
+java -classpath yourdeploymentjar.jar org.jvmxray.agent.driver.jvmxrayinjector --pidfile=/Users/milton/tomcat/apache-tomcat-10.0.6/bin/catalina.pid --agentbasepath=/Users/milton/jvmxray-agent/ --agentpayload=/Users/milton/github/jvmxray/jvmxray-agent/target/jvmxray-agent-0.0.1-jar-with-dependencies.jar
+```
+
+Running the debug GUI
+```
+java -classpath yourdeploymentjar.jar org.jvmxray.agent.driver.jvmxrayinjector --debugui --agentbasepath=/Users/milton/jvmxray-agent/ --agentpayload=/Users/milton/github/jvmxray/jvmxray-agent/target/jvmxray-agent-0.0.1-jar-with-dependencies.jar
+```
+The tool is designed to run in headless configuration for compatibility with scripted installs.  However, the tool also includes a desktop GUI interface for hands-on debug/configuration sessions.  The debug option enables the UI.  The tool shows injectable targets for testing sessions.  If your not using your web apps logging config make sure to include the one you plan to use in the injectors classpath as well.  
 
 **Mission Accomplished, Your Running JVMXRay!**
