@@ -1,3 +1,4 @@
+**UPDATING IN PROCESS Apr 13, 2023**
 
 # Summary
 JVMXRay is a technology useful for monitoring web application activities to protected resources.  Throughout the operational lifecycle of a running web application it uses many protected resources like, files, sockets, code packages, etc.  JVMXRay monitors these events and logs them as messages using popular logging frameworks.  When an event occurs, various metadata about the event is put into a log message and sent using SLF4J.
