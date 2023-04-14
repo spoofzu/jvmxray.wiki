@@ -3,14 +3,14 @@ Building from source is easy.  Following are the steps to produce the distributi
 >       cd ~/github/
 2) Clone the JVMXRay repro
 >       git clone https://github.com/spoofzu/jvmxray.git
-3) CD to the new jvmxray project folder.  After the clone you should see the jvmxray folder in the current directory.
+3) CD to the new jvmxray project folder. You should see the jvmxray folder in the current directory.
 >       cd jvmxray/
 4) Build the JVMXRay project.
 >       mvn clean install
-5) CD to jvmxray-agent/target.  After the project is built, grab the jar binaries.  When complete, one directly contains all JVMXRay dependencies the other does not.  Grab the one appropriate jar file for your application.
+5) CD to jvmxray-agent/target.  After the project is built, you will notice two jars, one with and one without dependencies.  I've built the project to include the correct set of dependencies for running the tools and demo.  Specific dependencies are expected to vary, depending upon your servers logging framework and the goals for your project.
 >       cd target/
 >       cp jvmxray-agent-0.0.1.jar {destination to your app server jar/class path}
-6) Log framework dependencies.  JVMXRay uses the slf4j logging facade.  You configuration determines the specifics.  Generally, you will include your desired slf4j logging implementation and bindings files.  You can include these in the target system to be monitored classpath or you may include them as dependencies in jvmxray-agent pom.xml.  The pom.xml includes slf4j, logback, and logbacks slf4j binding dependencies and a jar with the dependencies is available at ../target/jvmxray-agent-0.0.1-jar-with-dependencies.jar upon completion of the build.
+6) Log framework dependencies.  JVMXRay uses the slf4j logging facade.  Generally, you will include your desired slf4j logging implementation and bindings files.  You can include these in the target system to be monitored classpath or you may include them as dependencies in agent jar via the pom.xml.  The agent projects pom.xml includes dependencies for, slf4j, log4j2, and logback.  To build logback you need to open the agent pom.xml, comment out the log4j2 dependencies and uncomment the logback dependencies.  In any case, these are not JVMXRay challenges so much as logging challenges getting multiple components play well with each other.
 
 **Congratulations!**
 
