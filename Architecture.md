@@ -20,9 +20,9 @@ and how it integrates into existing logging technology.
 
 **JVMXRay agent**, Agent injected dynamically into a target process (by the injector). Sets up the code for monitoring.
 
-**JVMXRay deployment package**, Code package for monitoring a Java applications access to protected resources.  Most often this is a web server but it could by any JVM it's desired to monitor.
+**JVMXRay deployment package**, Code package for monitoring a Java applications access to protected resources. The target can be any JVM but most often a web server.  The build generates two deployment packages, one without dependencies and one with dependencies.  The agents [pom.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/pom.xml) includes dependencies for SLF4J using log4j2.  However, the dependencies for logback are commented out in the pom.  If you need logback, comment out log4j, and uncomment logback.  Easy breezy.  
 
-**log4j2.xml and logback.xml**, Standard logging platform configuration files used by log4j to configure the scope and depth of events to monitor.
+**log4j2.xml and logback.xml**, Standard logging platform configuration files used by log4j to configure the scope and depth of events to monitor.  The build of JVMXRay configuation is stored as logging configuration.  Either in your servers log configuration or a dedicated configuration.
 
 **jvmxrayinstanceid.properties**, end-user configurable unique server identity.  The server creates a default identity at the directory specified by jvmxray.properties setting.  Following is a sample file.
 >   #JVMXRay Unique Agent Identity<br/>
@@ -30,7 +30,7 @@ and how it integrates into existing logging technology.
 >   cat=unit-test<br/>
 >   aid=045db2423ef7485e-40573590-18725e16a5e-8000<br/>
 
-The hash marks indicate a Java property comment.  _cat_, is the category of the agent.  In this case, I've selected "unit-test".  It's sometimes handy to handle unit test, test, and production environments differently when reporting.  _aid_, is the application id, which is the unique identity assigned to the agent upon initialization.  If the file is deleted for any reason, a new identity and file will be created.
+The hash marks indicate a Java property comment.  <code>_cat_</code>, is the category of the agent.  In this case, I've selected "unit-test".  It's sometimes handy to handle unit test, test, and production environments differently when reporting.  _aid_, is the application id, which is the unique identity assigned to the agent upon initialization.  If the file is deleted for any reason, a new identity and file will be created.
 
 # Package Organization
 
@@ -44,9 +44,9 @@ The hash marks indicate a Java property comment.  _cat_, is the category of the 
 
 # Important Files
 
-**[logback-src.xml](https://github.com/spoofzu/jvmxray/tree/master/jvmxray-agent/src/main/resources/logback-src.xml)** and **[log4j2-src.xml](https://github.com/spoofzu/jvmxray/tree/master/jvmxray-agent/src/main/resources/log4j2-src.xml)**, two sample configurations for popular frameworks Logback and Log4j2.  Note: these files have been renamed so as not to be accidently loaded at runtime.  It's recommended to copy the desired file to a place in your classpath and rename appropriately (e.g., logback.xml, log4j2.xml).
+**[log4j2.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/log4j2.xml)**.  The log configuration file for log4j2.  It controls the defaults when running unit tests, etc.  It's likely you will need to develop something different for your production systems.
 
-**jvmxray-agent-0.0.1.jar** and **jvmxray-agent-0.0.1-jar-with-dependencies.jar**, the project produces two jars.  The first *0.0.1.jar is only the project files and the later is the project files along with SLF4J and bindings for logback.  If you want to use another SLF4J binder, for log4j2 for example, you will need to update the agents [pom.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/pom.xml) and include the bindings for log4j2 or include them in the target's classpath (e.g., your web application server).
+**jvmxray-agent-0.0.1.jar** and **jvmxray-agent-0.0.1-jar-with-dependencies.jar**, the project produces two jars.  The first *0.0.1.jar is only the project files and the later is the project files along with SLF4J and bindings for log4j2.  If you want to use logback you will need to comment out the current log4j2 dependencies and uncomment the logback dependencies in the projects [pom.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/pom.xml) file.
 
 # Logging Namespace Assignments
 
@@ -108,9 +108,9 @@ SLF4J frameworks log messages using loggers that are associated with hierarchica
 
 # Event Content and Filtering
 
-Armed with an understanding of the namespace assignments it's possible to avoid logging events outside of requirements as well as handle some types of events differently than others. For example, when logging at low levels like _debug_ more information is produced in logs and than web logging at _error_ for example.  This is also true when logging with JVMXRay but specifically,
+Armed with an understanding of the namespace assignments it's possible to avoid logging events outside of requirements as well as handle some types of events differently than others. Like most logging systems, logging at low levels like _debug_ produces more detailed event information in logs and than web logging at _error_ for example.  This is also true when logging events with JVMXRay.
 
-**DEBUG**, **INFO**, When logging events at INFO and DEBUG events include additional metadata like the classname, line number of the code where the event was generated, file name where class was loaded, and more.  Creating these stackframes incurs some performance impact on the system so you should configure these levels sparingly to events of interest or catching outliers.  Stackframes are are multi-line events where each level of the stackframe is a distinct log message where the MDC identifies the event id and stackframe index. 
+**DEBUG**, **INFO**, When logging events at INFO and DEBUG events include additional metadata like the classname, line number of the code where the event was generated, file name where class was loaded, and more.  To get this rich metadata requires creating stackframes which incurs some performance impact on the system.  The advice is to go easy on INFO and DEBUG levels to us sparingly until you understand any potential impacts.  You might consider beginning by catching outliers.
 
 **WARN**, Events log at WARN include only the primary event metadata.  No stackframe or optional event metadata.
 
@@ -120,23 +120,21 @@ To suppress an event type like PERMISSION for example, the following could be in
 
 ```
    <!-- SUPPRESS NOISY PERMISSIONS FOR THE MOMENT. -->
-   <Logger name="org.jvmxray.agent.driver.jvmxraysecuritymanager.events.permission" additivity="false" level="OFF">
-      <AppenderRef ref="NO-OP" />
-   </Logger>
+   <Logger name="org.jvmxray.agent.driver.jvmxraysecuritymanager.events.permission" additivity="false" level="OFF"/>
 ```
 
 # Interoperability with Web Application Logs
 
 There are some general strategies for interoperability between JVMXRay logging and your web application.  Consider the following.
 
-**JVMXRay shares your web application logs**, to log JVMXRay events using your current logging framework you need to know what framework your web application is using and include the SLF4J binders for your logging framework.  This will ensure JVMXRay uses your logging framework.  Keep in mind the log configuration file for JVMXRay will be your web applications log configuration file.
+**JVMXRay shares your web application logs**, to log JVMXRay events using your current logging framework you need to know what framework your web application is using and include the SLF4J dependencies for your logging framework.  This will ensure JVMXRay uses your logging framework.  Keep in mind the log configuration file for JVMXRay will be your web applications log configuration file.
 
-**JVMXRay logs are separate and distinct from web application logs**, to keep JVMXRay event logs separate from your web applications logs you need to know the logging framework your web application uses and configure JVMXRay to use another framework.  The dependencies (jars) can included in the classpath of your server or included in a maven jar with dependencies file, (e.g., jvmxray-agent-0.0.1-jar-with-dependencies.jar).  The JVMXRay agent builds two jars one without dependencies and one with logback dependencies.  If you want to use a different logging platform than logback you will need to construct your own mavin include with the proper SLF4J binders for the logging platform you choose.
+**JVMXRay logs are separate and distinct from web application logs**, to keep JVMXRay event logs separate from your web applications logs you need to know the logging framework your web application uses and configure JVMXRay to use another framework.  Include dependencies in the classpath of your server or use the maven jar with dependencies file generated by the build if it meets your requirements, (e.g., jvmxray-agent-0.0.1-jar-with-dependencies.jar).  The JVMXRay agent builds two jars one without dependencies and one with log4j2 dependencies.  If you want to use a different logging platform than log4j2 you will need to construct your own maven include with the proper dependencies for the logging platform you choose.
 
 # Considerations & Limitations
 
 Following are some considerations and limitations of JVMXRay.
 
-**No policy enforcement support**, JVMXRay is an information collection technology.  It's possible we may include enforcement features in the future.  For now, we are taking baby steps, build everyone's experience with event processing, then perhaps take on bigger goals like future enforcement.
+**No policy enforcement support**, JVMXRay is an information collection technology. For now, we are taking baby steps, build everyone's experience with event processing, then perhaps take on bigger goals like future enforcement.
 
-**java.lang.SecurityManager deprecation**, The Java team has announced the deprecation and someday the removal of SecurityManager.  Currently, JVMXRay uses Java SecurityManager as a means to gather security event data for logging.  At the time of this writing, only the latest versions of Java SE generate a warning in logs when SecurityManager used.  Eventually, SecurityManager will be removed but it's likely many years down the road. Even so, there are alternative migration paths available.  For more information see the following, [JEP 411](https://openjdk.org/jeps/411) and [New candidate JEP: 411: Deprecate the Security Manager for Removal](https://mail.openjdk.org/pipermail/security-dev/2021-April/025486.html)
+**java.lang.SecurityManager deprecation**, The Java team has announced the deprecation and future removal of SecurityManager.  Currently, JVMXRay uses Java SecurityManager as a means to gather security event data for logging.  At the time of this writing, only the latest versions of Java SE generate a warning in logs when SecurityManager used.  Eventually, SecurityManager will be removed but it's likely many years down the road. Even so, there is alternative migration paths available the projects considering.  For more information see the following, [JEP 411](https://openjdk.org/jeps/411) and [New candidate JEP: 411: Deprecate the Security Manager for Removal](https://mail.openjdk.org/pipermail/security-dev/2021-April/025486.html)
