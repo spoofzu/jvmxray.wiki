@@ -30,7 +30,7 @@ and how it integrates into existing logging technology.
 >   cat=unit-test<br/>
 >   aid=045db2423ef7485e-40573590-18725e16a5e-8000<br/>
 
-The hash marks indicate a Java property comment.  <code>_cat_</code>, is the category of the agent.  In this case, I've selected "unit-test".  It's sometimes handy to handle unit test, test, and production environments differently when reporting.  _aid_, is the application id, which is the unique identity assigned to the agent upon initialization.  If the file is deleted for any reason, a new identity and file will be created.
+The hash marks indicate a Java property comment.  <code>cat</code>, is the category of the agent.  In this case, I've selected "unit-test".  It's sometimes handy to handle unit test, test, and production environments differently when reporting.  <code>aid</code>, is the application id, which is the unique identity assigned to the agent upon initialization.  If the file is deleted for any reason, a new identity and file will be created.
 
 # Package Organization
 
