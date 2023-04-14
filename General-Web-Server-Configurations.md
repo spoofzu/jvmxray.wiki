@@ -11,6 +11,7 @@ Following are general instructions to run JVMXRay under any Java application or 
 
 5) **Use the injector and your target PID to deploy monitoring on your app** The injector provides various command line options.
 ```
+java -classpath yourdeploymentjar.jar org.jvmxray.agent.driver.jvmxrayinjector --help
  -ab,--agentbasepath <PATH>      Base path used by the agent.
  -ap,--agentpayload <JAR FILE>   Path to the agent payload JAR file.
  -du,--debugui                   Open the debug UI.
