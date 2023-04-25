@@ -1,4 +1,3 @@
-**UPDATING IN PROCESS Apr 13, 2023**
 
 # Summary
 JVMXRay is a technology useful for monitoring web application activities to protected resources.  Throughout the operational lifecycle of a running web application it uses many protected resources like, files, sockets, code packages, etc.  JVMXRay monitors these events and logs them as messages using popular logging frameworks.  When an event occurs, various metadata about the event is put into a log message and sent using SLF4J.
@@ -54,57 +53,57 @@ SLF4J frameworks log messages using loggers that are associated with hierarchica
 
 **org.jvmxray.agent.driver.jvmxraysecuritymanager.events**, All JVMXRay events are associated with the events namespace.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.accesssecurity**, Namespace assigned to JVMXRay event type, ACCESS_SECURITY.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.access.accesssecurity**, Namespace assigned to JVMXRay event type, ACCESS_SECURITY.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.accessthread**, Namespace assigned to JVMXRay event type, ACCESS_THREAD.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.access.accessthread**, Namespace assigned to JVMXRay event type, ACCESS_THREAD.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.accessthreadgroup**, Namespace assigned to JVMXRay event type, ACCESS_THREADGROUP.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.access.accessthreadgroup**, Namespace assigned to JVMXRay event type, ACCESS_THREADGROUP.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.classloadercreate**, Namespace assigned to JVMXRay event type, CLASSLOADER_CREATE.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.clz.classloadercreate**, Namespace assigned to JVMXRay event type, CLASSLOADER_CREATE.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.exit**, Namespace assigned to JVMXRay event type, EXIT.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.exit**, Namespace assigned to JVMXRay event type, EXIT.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.factory**, Namespace assigned to JVMXRay event type, FACTORY.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.factory**, Namespace assigned to JVMXRay event type, FACTORY.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.filedelete**, Namespace assigned to JVMXRay event type, FILE_DELETE.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.filedelete**, Namespace assigned to JVMXRay event type, FILE_DELETE.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.fileexecute**, Namespace assigned to JVMXRay event type, FILE_EXECUTE.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.fileexecute**, Namespace assigned to JVMXRay event type, FILE_EXECUTE.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.fileread**, Namespace assigned to JVMXRay event type, FILE_READ.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.fileread**, Namespace assigned to JVMXRay event type, FILE_READ.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.filereadwithcontext**, Namespace assigned to JVMXRay event type, FILE_READ_WITH_CONTEXT.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.filereadwithcontext**, Namespace assigned to JVMXRay event type, FILE_READ_WITH_CONTEXT.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.filereadwithfiledescriptor**, Namespace assigned to JVMXRay event type, FILE_READ_WITH_FILEDESCRIPTOR.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.filereadwithfiledescriptor**, Namespace assigned to JVMXRay event type, FILE_READ_WITH_FILEDESCRIPTOR.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.filewrite**, Namespace assigned to JVMXRay event type, FILE_WRITE.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.filewrite**, Namespace assigned to JVMXRay event type, FILE_WRITE.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.filewritewithfiledescriptor**, Namespace assigned to JVMXRay event type, FILE_WRITE_WITH_FILEDESCRIPTOR.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.filewritewithfiledescriptor**, Namespace assigned to JVMXRay event type, FILE_WRITE_WITH_FILEDESCRIPTOR.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.link**, Namespace assigned to JVMXRay event type, LINK.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.link**, Namespace assigned to JVMXRay event type, LINK.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packageaccess**, Namespace assigned to JVMXRay event type, PACKAGE_ACCESS.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.clz.packageaccess**, Namespace assigned to JVMXRay event type, PACKAGE_ACCESS.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.clz.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.permission**, Namespace assigned to JVMXRay event type, PERMISSION.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.grant.permission**, Namespace assigned to JVMXRay event type, PERMISSION.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.permissionwithcontext**, Namespace assigned to JVMXRay event type, PERMISSION_WITH_CONTEXT.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.grant.permissionwithcontext**, Namespace assigned to JVMXRay event type, PERMISSION_WITH_CONTEXT.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.print**, Namespace assigned to JVMXRay event type, PRINT.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.print**, Namespace assigned to JVMXRay event type, PRINT.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.propertiesany**, Namespace assigned to JVMXRay event type, PROPERTIES_ANY.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.propertiesany**, Namespace assigned to JVMXRay event type, PROPERTIES_ANY.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.propertiesnamed**, Namespace assigned to JVMXRay event type, PROPERTIES_NAMED.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.propertiesnamed**, Namespace assigned to JVMXRay event type, PROPERTIES_NAMED.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketaccept**, Namespace assigned to JVMXRay event type, SOCKET_ACCEPT.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.socketaccept**, Namespace assigned to JVMXRay event type, SOCKET_ACCEPT.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketconnect**, Namespace assigned to JVMXRay event type, SOCKET_CONNECT.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.socketconnect**, Namespace assigned to JVMXRay event type, SOCKET_CONNECT.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketconnectwithcontext**, Namespace assigned to JVMXRay event type, SOCKET_CONNECT_WITH_CONTEXT.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.socketconnectwithcontext**, Namespace assigned to JVMXRay event type, SOCKET_CONNECT_WITH_CONTEXT.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketmulticast**, Namespace assigned to JVMXRay event type, SOCKET_MULTICAST.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.socketmulticast**, Namespace assigned to JVMXRay event type, SOCKET_MULTICAST.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.socketmulticastwithttl**, Namespace assigned to JVMXRay event type, SOCKET_MULTICAST_WITH_TTL.
+**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.socketmulticastwithttl**, Namespace assigned to JVMXRay event type, SOCKET_MULTICAST_WITH_TTL.
 
 # Event Content and Filtering
 
