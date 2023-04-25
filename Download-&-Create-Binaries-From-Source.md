@@ -23,9 +23,11 @@ This is an example of the IntelliJ configuration to run the Injector Debug.
 ![jvmxray-injector-config](https://user-images.githubusercontent.com/8450615/234334793-d148706f-d17f-4e37-809a-cdee12aa234f.jpg)
 
 Shown here are my CLI argument which are not shown in the previous image.
-> --debugui
-> --agentbasepath=/Users/milton/jvmxray-agent/
-> --agentpayload=/Users/milton/github/jvmxray/jvmxray-agent/target/jvmxray-agent-0.0.1-jar-with-dependencies.jar
+```
+--debugui
+--agentbasepath=/Users/milton/jvmxray-agent/
+--agentpayload=/Users/milton/github/jvmxray/jvmxray-agent/target/jvmxray-agent-0.0.1-jar-with-dependencies.jar
+```
 
 Most of the time you will run the injector headless on your server but the UI is helpful for manual debug sessions.
 
