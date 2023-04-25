@@ -1,9 +1,11 @@
+# Unit Tests at Build Time
 When you build the source on the CLI if the project builds correctly you will see the following,
 ```
 [INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.631 s - in org.jvmxray.test.bin.AgentAPITest
 ```
 This tells you the test completed successfully.  The unit test is really basic but it's helpful to identify coding issues that cause compile problems.  Next you will notice a typical Maven summary.
 ```
+...
 [INFO] ------------------------------------------------------------------------
 [INFO] Reactor Summary for jvmxray 0.0.1:
 [INFO] 
@@ -12,11 +14,12 @@ This tells you the test completed successfully.  The unit test is really basic b
 [INFO] jvmxray-demo ....................................... SUCCESS [  0.260 s]
 [INFO] integration-tests .................................. SUCCESS [  1.595 s]
 [INFO] ------------------------------------------------------------------------
+...
 ```
 The build log also provides some sample output from JVMXRay to give you an idea of the type of information that will come out of your server.
 
 ```
-2023.04.13 at 15:57:49 CDT | jvmxraysecuritymanager | {} |  INFO | jvmxray initialization complete.
+...
 2023.04.13 at 15:57:49 CDT | socketmulticast | {version=0.1} |  WARN | SOCKET_MULTICAST | 6d1d8b38cf8192e8-3fe124b8-1877c690103-8000 | 045db2423ef7485e-40573590-18725e16a5e-8000 | unit-test | miltons-mbp.lan | 192.168.40.181 | 
 2023.04.13 at 15:57:49 CDT | socketmulticastwithttl | {version=0.1} |  WARN | SOCKET_MULTICAST_WITH_TTL | 6d1d8b38cf8192e8-3fe124b8-1877c690103-7fff | 045db2423ef7485e-40573590-18725e16a5e-8000 | unit-test | miltons-mbp.lan | 192.168.40.181 | 5
 2023.04.13 at 15:57:49 CDT | propertiesany | {version=0.1} |  WARN | PROPERTIES_ANY | 6d1d8b38cf8192e8-3fe124b8-1877c690103-7ffe | 045db2423ef7485e-40573590-18725e16a5e-8000 | unit-test |  |  | 
@@ -69,4 +72,17 @@ The build log also provides some sample output from JVMXRay to give you an idea 
 2023.04.13 at 15:57:49 CDT | socketconnectwithcontext | {version=0.1} |  WARN | SOCKET_CONNECT_WITH_CONTEXT | 6d1d8b38cf8192e8-3fe124b8-1877c690103-7fe8 | 045db2423ef7485e-40573590-18725e16a5e-8000 | unit-test | localhost | 8081 | java.security.AccessControlContext@66196913
 2023.04.13 at 15:57:49 CDT | accesssecurity | {version=0.1} |  WARN | ACCESS_SECURITY | 6d1d8b38cf8192e8-3fe124b8-1877c690103-7fe7 | 045db2423ef7485e-40573590-18725e16a5e-8000 | unit-test | securityaccesstarget |  | 
 2023.04.13 at 15:57:49 CDT | packagedefine | {version=0.1} |  WARN | PACKAGE_DEFINE | 6d1d8b38cf8192e8-3fe124b8-1877c690103-7fe6 | 045db2423ef7485e-40573590-18725e16a5e-8000 | unit-test | dummypackagedefinition.jar |  | 
+...
+```
+# Generating Sample JVMXRay Logs Offline
+If you want to experiment with JVMXRay outside your server you can generate some log data immedately using [GenRandomBigData](https://github.com/spoofzu/jvmxray/blob/master/integration-tests/src/test/java/org/jvmxray/test/bin/GenRandomBigData.java).  GenRandomBigData works by calling various SecurityManager methods at random.  Adjust the static constant, recompile, and run to adjust the number of events created to meet your needs.  The test as is generates a JVMXRay log with 100k sample events.  If your business processes logs these sample events can be helpful to experiment and tune JVMXRay to meet your needs.
+> private static final int RECORDS_MAX = 100000;
+
+Keep in mind the machine readable logs look a little different from the unit test logs.  Following is an example of CSV logs under logback.
+
+```
+timestamp,thread,mdc,logger,level,message
+2023-04-21T17:46:26.921Z,main,version=0.1,org.jvmxray.agent.driver.jvmxraysecuritymanager.events.accessthread, WARN,EVENTTP={ACCESS_THREAD} EVENTID={1419ec2b0cd64d8b-6fed6744-187a4ecace8-8000} AID={045db2423ef7485e-40573590-18725e16a5e-8000} CATEGORY={unit-test} P1={main} P2={} P3={}
+2023-04-21T17:46:26.923Z,main,version=0.1,org.jvmxray.agent.driver.jvmxraysecuritymanager.events.exit, WARN,EVENTTP={EXIT} EVENTID={1419ec2b0cd64d8b-6fed6744-187a4ecace8-7fff} AID={045db2423ef7485e-40573590-18725e16a5e-8000} CATEGORY={unit-test} P1={28} P2={} P3={}
+...
 ```
