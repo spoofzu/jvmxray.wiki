@@ -74,6 +74,7 @@ The build log also provides some sample output from JVMXRay to give you an idea 
 2023.04.13 at 15:57:49 CDT | packagedefine | {version=0.1} |  WARN | PACKAGE_DEFINE | 6d1d8b38cf8192e8-3fe124b8-1877c690103-7fe6 | 045db2423ef7485e-40573590-18725e16a5e-8000 | unit-test | dummypackagedefinition.jar |  | 
 ...
 ```
+
 # Generating Sample JVMXRay Logs Offline
 If you want to experiment with JVMXRay outside your server you can generate some log data immedately using [GenRandomBigData](https://github.com/spoofzu/jvmxray/blob/master/integration-tests/src/test/java/org/jvmxray/test/bin/GenRandomBigData.java).  GenRandomBigData works by calling various SecurityManager methods at random.  Adjust the static constant, recompile, and run to adjust the number of events created to meet your needs.  The test as is generates a JVMXRay log with 100k sample events.  If your business processes logs these sample events can be helpful to experiment and tune JVMXRay to meet your needs.
 
@@ -87,3 +88,7 @@ timestamp,thread,mdc,logger,level,message
 2023-04-21T17:46:26.923Z,main,version=0.1,org.jvmxray.agent.driver.jvmxraysecuritymanager.events.exit, WARN,EVENTTP={EXIT} EVENTID={1419ec2b0cd64d8b-6fed6744-187a4ecace8-7fff} AID={045db2423ef7485e-40573590-18725e16a5e-8000} CATEGORY={unit-test} P1={28} P2={} P3={}
 ...
 ```
+
+# Run JVMXRay Demo Web Application from Intellij
+A demo web application is included for generated some security events for JVMXRay to capture.  To set this up you will need Tomcat installed.  In the Intellij Run/Debug Configurations select your Application Server in the drop-down selection.  Next, type in the URL the demo server, select the web server ports so you don't conflict with other apps in your development environment.  Following is a sample screen shot of the configuration.
+![demo-web-app-config](https://user-images.githubusercontent.com/8450615/234332619-92d2657d-b36b-436a-bd8f-73b74fc584bf.jpg)
