@@ -1,27 +1,61 @@
-**UPDATING IN PROCESS Apr 13, 2023**
 
 Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by Java documentation.
 
 # Anatomy of a logged JVMXRay event
-JVMXRay events are two part, 1) the primary event.  2) stacktrace data related to the event.
+JVMXRay events are two part, 1) the primary event. 2) stacktrace data related to the event.  Consider JVMXRay primary event log message format.
 
-Event log message format
+TIMESTAMP | THREAD | MDC | LOGGER | LEVEL | MESSAGE (see next table)
+|----------|----------|----------|----------|----------|----------|
+2023-04-25T20:18:00.774Z | main | version=0.1 | org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.exit | WARN | EVENTTP={EXIT} EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe} AID={045db2423ef7485e-40573590-18725e16a5e-8000} CATEGORY={unit-test} P1={78} P2={} P3={}
+
+Following is a description of the primary event type column names.
+
+PRIMARY COLUMN NAME | DESCRIPTION | EXAMPLE
+|----------|----------|----------
+TIMESTAMP | ISO8601 timestamp | 2023-04-25T20:18:00.774Z 
+THREAD | Java thread id.  Useful when many different threads logging. | main
+MDC | Log framework Mapped Diagnostic Context(MDC) key/value pairs.  In this case, record format 0.1 | version=0.1
+LOGGER | Logger assigned to namespace.  Used to handle each message type uniquely | org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.exit
+LEVEL | Log level. JVMXRay is like your apps, lower levels like DEBUG, INFO include more meta (STACKFRM events) where as WARN only log the primary event.
+MESSAGE | Primary log framework message.  In the case of JVMXRay the MESSAGE is structured data with key/value pairs. | EVENTTP={EXIT} EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe} AID={045db2423ef7485e-40573590-18725e16a5e-8000} CATEGORY={unit-test} P1={78} P2={} P3={}
+
+As mentioned, JVMXRay events are structured messages and includes key/value pairs in the MESSAGE column.  The explanation for these key/value pairs is the following.
+
+MESSAGE KEY/PAIR | DESCRIPTION | EXAMPLE
+|----------|----------|----------
+EVENTTP | Event type |  EVENTTP={EXIT} 
+EVENTID | Unique event ID | EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe}
+AID | Application ID | AID={045db2423ef7485e-40573590-18725e16a5e-8000}
+CATEGORY | Event classification | CATEGORY={unit-test}
+P1 | Parameter 1.  Value depends on EVENTTP.  In case of EXIT P1 is the exit return code. | P1={78}
+P2 | Parameter 2. Value depends on EVENTTP. Unused for EVENTTP={EXIT} | 
+P2 | Parameter 3. Value depends on EVENTTP. Unused for EVENTTP={EXIT} |
+
+More information is logged if the log level assigned to the event namespace is INFO or DEBUG.  For example, setting the log level of the namespace of the exit event to DEBUG produces additional event metadata.  Consider the following.
+
 ```
-Enum,       String,   String,         String,   String,      String,      String
-EVENT TYPE | EVENT ID | APPLICATION ID | CATEGORY | PARAMETER 1 | PARAMETER 2 | PARAMETER 3
+<logger name="org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.exit" level="DEBUG" additivity="false"/>
 ```
 
-Stackframes associated with an event
-```
-Str Constant     Number,        String,      String,    String,          String,    String,           String,    String,     String,     String,      Number,       String,     String,         Boolean
-"STACKFRM" |     STACK DEPTH  | EVENT TYPE | EVENT ID | APPLICATION ID | CATEGORY | CLS LOADER NAME | CLS NAME | METHOD NM | MODULE NM | MODULE VER | LINE NUMBER | FILE NAME | FILE LOCATION | IS NATIVE METHOD
-```
+The additional metadata is logged as additional events that provide much more detail into the event fired.  The format is similar to the primary events but includes additional meta (key/value pairs) in the MESSAGE.  Following a description of the subtypes.
 
-An now a couple of real messages.  The first is a primary event type then the following is the first frame of a multi-frame stack trace.
-```
-2023.04.13 at 15:57:49 CDT | fileexecute | {version=0.1} |  WARN | FILE_EXECUTE | 6d1d8b38cf8192e8-3fe124b8-1877c690103-7ff9 | 045db2423ef7485e-40573590-18725e16a5e-8000 | unit-test | cd . |  | 
-2023.04.13 at 15:57:49 CDT | fileexecute | {version=0.1} | DEBUG | STACKFRM | 0 | FILE_EXECUTE | 6d1d8b38cf8192e8-3fe124b8-1877c690103-7ff9 | 045db2423ef7485e-40573590-18725e16a5e-8000| unit-test | primordial | java.lang.Thread | getStackTrace | java.base | 19.0.2 | Thread.java | 2550 | codesource null | false
-```
+MESSAGE KEY/PAIR | DESCRIPTION | EXAMPLE
+|----------|----------|----------
+STACKFRM | String constant to identity encoded stackframe.  Makes these records easy to identify and search. |  STACKFRM
+LVL | Stackframe level.  Frames in the range of 0-N where zero is the first frame.  Note, there is a cap on the number of stackframes captured and currently, 100. | LVL={0}
+EVENTTP | Event type |  EVENTTP={EXIT} 
+EVENTID | Unique event ID | EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe}
+AID | Application ID | AID={045db2423ef7485e-40573590-18725e16a5e-8000}
+CATEGORY | Event classification | CATEGORY={unit-test}
+CLZ_LDR | Name of the classloader.  It's not always possible to retrieve the classloader name. | CLZ_LDR={primordial}
+CLZ_CN | Name of the loaded class. | CLZ_CN={java.lang.Thread} 
+CLZ_METHNM | Method name of originating event. | CLZ_METHNM={getStackTrace} 
+CLZ_MODNM | Module name | CLZ_MODNM={java.base}
+CLZ_MODVR | Module version | CLZ_MODVR={17.0.6} 
+CLZ_FILENM | Source of the class. | CLZ_FILENM={Thread.java} 
+CLZ_LINENO | Line number of originating event. | CLZ_LINENO={1610}
+CLZ_LOCATION | Location of loaded class.  Can be on a file system or URL.  Again, this info is always available. | CLZ_LOCATION={codesource null}
+CLZ_NATIVE | Is this method a native method?  Boolean: true or false. | CLZ_NATIVE={false}
 
 # JVMXRay Event Types
 | EVENT TYPE           |FIRED BY CALL TO    | DESCRIPTION                                                        |
