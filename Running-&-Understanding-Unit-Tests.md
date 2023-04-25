@@ -76,6 +76,7 @@ The build log also provides some sample output from JVMXRay to give you an idea 
 ```
 # Generating Sample JVMXRay Logs Offline
 If you want to experiment with JVMXRay outside your server you can generate some log data immedately using [GenRandomBigData](https://github.com/spoofzu/jvmxray/blob/master/integration-tests/src/test/java/org/jvmxray/test/bin/GenRandomBigData.java).  GenRandomBigData works by calling various SecurityManager methods at random.  Adjust the static constant, recompile, and run to adjust the number of events created to meet your needs.  The test as is generates a JVMXRay log with 100k sample events.  If your business processes logs these sample events can be helpful to experiment and tune JVMXRay to meet your needs.
+
 > private static final int RECORDS_MAX = 100000;
 
 Keep in mind the machine readable logs look a little different from the unit test logs.  Following is an example of CSV logs under logback.
