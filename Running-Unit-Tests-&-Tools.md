@@ -80,4 +80,6 @@ Shown here are my CLI argument which are not shown in the previous image.
 
 **Special notes on JVMXRay dependencies**
 The dependencies you decide to include in the target payload to inject depend upon your requirements and the target your monitoring. What does that mean?  If your server is already logging with a framework like logback or log4j2 your then those dependencies are already in your server's classpath.  You can reduce the dependencies you include the in the jvmxray-agent-0.0.1-jar-with-dependencies.jar to the SLF4J APIs only.  In this case, JVMXRay will log using your servers target logging platform and log configuration.  Don't forget to the update your servers log configuration to handle the JVMXRay namespaces and handle security events according to your requirements.  To get some ideas see the following, [logback.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/logback.xml).
- 
+
+**For more on the Injector**
+See [General Web Server Configuration](https://github.com/spoofzu/jvmxray/wiki/General-Web-Server-Configurations)
