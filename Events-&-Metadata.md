@@ -4,7 +4,7 @@ Following is a summary of events you can capture from JVMXRay.  The events are i
 # Anatomy of a logged JVMXRay event
 JVMXRay events are two part, 1) the primary event. 2) stacktrace data related to the event.  Consider JVMXRay primary event log message format.
 
-TIMESTAMP | THREAD | MDC | LOGGER | LEVEL | MESSAGE (see next table)
+TIMESTAMP | THREAD | MDC | LOGGER | LEVEL | MESSAGE
 |----------|----------|----------|----------|----------|----------|
 2023-04-25T20:18:00.774Z | main | version=0.1 | org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.exit | WARN | EVENTTP={EXIT} EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe} AID={045db2423ef7485e-40573590-18725e16a5e-8000} CATEGORY={unit-test} P1={78} P2={} P3={}
 
@@ -16,8 +16,8 @@ TIMESTAMP | ISO8601 timestamp | 2023-04-25T20:18:00.774Z
 THREAD | Java thread id.  Useful when many different threads logging. | main
 MDC | Log framework Mapped Diagnostic Context(MDC) key/value pairs.  In this case, record format 0.1 | version=0.1
 LOGGER | Logger assigned to namespace.  Used to handle each message type uniquely | org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.exit
-LEVEL | Log level. JVMXRay is like your apps, lower levels like DEBUG, INFO include more meta (STACKFRM events) where as WARN only log the primary event.
-MESSAGE | Primary log framework message.  In the case of JVMXRay the MESSAGE is structured data with key/value pairs. | EVENTTP={EXIT} EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe} AID={045db2423ef7485e-40573590-18725e16a5e-8000} CATEGORY={unit-test} P1={78} P2={} P3={}
+LEVEL | Log level. JVMXRay is like your apps, lower levels like DEBUG, INFO include more meta (STACKFRM events) where as WARN only log the primary event. | WARN
+MESSAGE | Primary log framework message.  In the case of JVMXRay the MESSAGE is structured data with key/value pairs. (see next table details) | EVENTTP={EXIT} EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe} AID={045db2423ef7485e-40573590-18725e16a5e-8000} CATEGORY={unit-test} P1={78} P2={} P3={}
 
 As mentioned, JVMXRay events are structured messages and includes key/value pairs in the MESSAGE column.  The explanation for these key/value pairs is the following.
 
