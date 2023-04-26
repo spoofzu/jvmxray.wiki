@@ -1,7 +1,7 @@
 * [Home](https://github.com/spoofzu/jvmxray/wiki)
 * [Requirements](https://github.com/spoofzu/jvmxray/wiki/Requirements)
 * [Download & Create Binaries From Source](https://github.com/spoofzu/jvmxray/wiki/Download-&-Create-Binaries-From-Source)
-* [Running & Understanding Unit Tests](https://github.com/spoofzu/jvmxray/wiki/Running-&-Understanding-Unit-Tests)
+* [Running Unit Tests & Tools](https://github.com/spoofzu/jvmxray/wiki/Running-&-Understanding-Unit-Tests)
 * [General Webserver Configuration](https://github.com/spoofzu/jvmxray/wiki/General-Web-Server-Configurations)
 * [Architecture](https://github.com/spoofzu/jvmxray/wiki/Architecture) 
 * [Events & Metadata](https://github.com/spoofzu/jvmxray/wiki/Events-&-Metadata)
