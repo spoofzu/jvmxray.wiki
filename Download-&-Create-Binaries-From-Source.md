@@ -7,7 +7,6 @@ Building from source is easy.  Following are the steps to produce the distributi
 >       cd jvmxray/
 4) Build the JVMXRay project.
 >       mvn clean install
-5) Update the target's framework logging configuration (e.g., log4j2.xml, logback.xml, etc).  You will need to update the target logging configuration to log the new JVMXRay security events per your requirements.  Take a look at JVMXRay's sample agent logging configuration to get some ideas how to improve your own servers logging config to handle security events according to your requirements, [logback.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/logback.xml).
 
 **Congratulations, you have binaries!**
 
