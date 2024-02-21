@@ -1,10 +1,8 @@
 
 # Summary
-JVMXRay is a technology useful for monitoring web application activities to protected resources.  Throughout the operational lifecycle of a running web application it uses many protected resources like, files, sockets, code packages, etc.  JVMXRay monitors these events and logs them as messages using popular logging frameworks.  When an event occurs, various metadata about the event is put into a log message and sent using SLF4J.
+JVMXRay is a technology useful for monitoring web application activities to protected resources.  Throughout the operational lifecycle of a running web application it uses many protected resources like, files, sockets, code packages, etc.  JVMXRay monitors these events and logs them as messages using popular logging frameworks.  When an event occurs, various metadata about the event is put into a log message and sent using logback. 
 
-SLF4j is a lightweight logging facade integrating JVMXRay events into your current application logging solution or alternatively capturing security events to separate logs entirely.  SLF4J you can bind to popular logging frameworks you probably already have experience using like log4j, log4j2, logback, and Java logging.  Like today's popular logging systems, is easy to bring a system to it's knees by logging too much detail.  To capture the appropriate amount of event traffic, JVMXRay makes use of available features in logging frameworks like assigning events to namespaces for easy handling and message priorities; for example, want to see more event data then log events at DEBUG and INFO levels.  Want to see less metadata for your events? Log at higher levels like WARN or ERROR. 
-
-Most technical staff are familiar with these logging frameworks, managing logs, challenges like log centralization, etc.  Generally, anything your doing with your current log messages can likely be extended to JVMXRay events.
+Most technical staff are familiar with these logging frameworks, managing logs, challenges like log centralization, etc.  Generally, anything your doing with your current log messages can likely be easily extended to JVMXRay events.
 
 ````
 INFORMATION
@@ -21,89 +19,67 @@ and how it integrates into existing logging technology.
 
 **JVMXRay deployment package**, Code package for monitoring a Java applications access to protected resources. The target can be any JVM but most often a web server.  The build generates two deployment packages, one without dependencies and one with dependencies.  The agents [pom.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/pom.xml) includes dependencies for SLF4J using log4j2.  However, the dependencies for logback are commented out in the pom.  If you need logback, comment out log4j, and uncomment logback.  Easy breezy.  
 
-**log4j2.xml and logback.xml**, Standard logging platform configuration files used by log4j to configure the scope and depth of events to monitor.  The build of JVMXRay configuation is stored as logging configuration.  Either in your servers log configuration or a dedicated configuration.
+**logback.xml**, JVMXRay logging is configuring using logbacks configuration. 
 
-**jvmxrayinstanceid.properties**, end-user configurable unique server identity.  The server creates a default identity at the directory specified by jvmxray.properties setting.  Following is a sample file.
+**../agent/agent.properties**, provides end-user configurable unique server identity and category identifier.  Following is a sample file.
 >   #JVMXRay Unique Agent Identity<br/>
 >   #Mon Mar 27 20:42:22 CDT 2023<br/>
 >   cat=unit-test<br/>
 >   aid=045db2423ef7485e-40573590-18725e16a5e-8000<br/>
 
-The hash marks indicate a Java property comment.  <code>cat</code>, is the category of the agent.  In this case, I've selected "unit-test".  It's sometimes handy to handle unit test, test, and production environments differently when reporting.  <code>aid</code>, is the application id, which is the unique identity assigned to the agent upon initialization.  If the file is deleted for any reason, a new identity and file will be created.
+# Project Modular Organization
 
-# Package Organization
+**agent**, JVMXRay Agent code.  This is code deployed in the target server.
 
-**org.jvmxray.agent.driver**, Core agent implementation and supporting code.
+**logserver**, The JVXRay log server is used to collect security events from disparate servers in a cloud environment.  As events from remote sources arrive, they can be processed by logback in many ways.  Saving security events to files, as HTML pages, databases, no-SQL DBs, and more.
 
-**org.jvmxray.agent.event**, Agent event metadata POJO.
+**script**, Convenience scripts.
 
-**org.jvmxray.agent.ui**, User interface for the agent debug feature.
-
-**org.jvmxray.util**, JVMXRay utility classes for working with files, and properties, etc.
+**shared**, Shared supporting code for JVMXRay.
 
 # Important Files
 
-**[log4j2.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/src/main/resources/log4j2.xml)**.  The log configuration file for log4j2.  It controls the defaults when running unit tests, etc.  It's likely you will need to develop something different for your production systems.
-
-**jvmxray-agent-0.0.1.jar** and **jvmxray-agent-0.0.1-jar-with-dependencies.jar**, the project produces two jars.  The first *0.0.1.jar is only the project files and the later is the project files along with SLF4J and bindings for log4j2.  If you want to use logback you will need to comment out the current log4j2 dependencies and uncomment the logback dependencies in the projects [pom.xml](https://github.com/spoofzu/jvmxray/blob/master/jvmxray-agent/pom.xml) file.
+**agent-0.0.1-agent-w-deps.jar**, JVMXRay deployment package(agent&logserver).
 
 # Logging Namespace Assignments
 
-SLF4J frameworks log messages using loggers that are associated with hierarchical namespaces.  The namespaces are useful means to control what is logged and the disposition or handing of the message traffic.  JVMXRay makes use of the following namespace conventions when logging events.
+SLF4J frameworks log messages using loggers that are associated with hierarchical namespaces.  The namespaces are useful means to control what is logged and the disposition or handing of the message traffic.  JVMXRay makes use of the following namespace conventions when logging events.  These are important for configuring logback to select the JVMXRay events of interest for your project.
+```
+**org.jvmxray.events.access.target**, access to a target. 
+**org.jvmxray.events.access.thread**, access to a thread.
+**org.jvmxray.events.access.threadgroup** access to a threadgroup.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events**, All JVMXRay events are associated with the events namespace.
+**org.jvmxray.events.io.filedelete**, named file deleted. 
+**org.jvmxray.events.io.fileread**, named file read. 
+**org.jvmxray.events.io.filereadwithcontext**, file read, additional context. 
+**org.jvmxray.events.io.filereadwithfiledescriptor**, file with descriptor read. 
+**org.jvmxray.events.io.filewrite**, file written.
+**org.jvmxray.events.io.filewritewithfiledescriptor**, file written with descriptor.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.access.accesssecurity**, Namespace assigned to JVMXRay event type, ACCESS_SECURITY.
+**org.jvmxray.events.classloader.create**, classloader was created.
+**org.jvmxray.events.classloader.packageaccess**, classloader accessed package.
+**org.jvmxray.events.classloader.packagedefine**, classloader defined.
+**org.jvmxray.events.classloader.load.class**, classloader loaded named class.
+**org.jvmxray.events.classloader.load.resource**, classloader loaded named resource.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.access.accessthread**, Namespace assigned to JVMXRay event type, ACCESS_THREAD.
+**org.jvmxray.events.permission.check**, permission checked.
+**org.jvmxray.events.permission.checkwithcontext**, permissioned checked with context.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.access.accessthreadgroup**, Namespace assigned to JVMXRay event type, ACCESS_THREADGROUP.
+**org.jvmxray.events.system.exit**, Target application exiting.  (e.g., System.exit()).
+**org.jvmxray.events.system.execute**, Process executed (e.g., Runtime.exec()).
+**org.jvmxray.events.system.link**, Dynamic linking.
+**org.jvmxray.events.system.print**, Printer job.
+**org.jvmxray.events.system.propertiesany**, Property accessed.
+**org.jvmxray.events.system.properertiesnamed**, Named property accessed.
+**org.jvmxray.events.system.factory**, Socket factory assigned.
 
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.clz.classloadercreate**, Namespace assigned to JVMXRay event type, CLASSLOADER_CREATE.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.exit**, Namespace assigned to JVMXRay event type, EXIT.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.factory**, Namespace assigned to JVMXRay event type, FACTORY.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.filedelete**, Namespace assigned to JVMXRay event type, FILE_DELETE.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.fileexecute**, Namespace assigned to JVMXRay event type, FILE_EXECUTE.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.fileread**, Namespace assigned to JVMXRay event type, FILE_READ.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.filereadwithcontext**, Namespace assigned to JVMXRay event type, FILE_READ_WITH_CONTEXT.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.filereadwithfiledescriptor**, Namespace assigned to JVMXRay event type, FILE_READ_WITH_FILEDESCRIPTOR.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.filewrite**, Namespace assigned to JVMXRay event type, FILE_WRITE.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.io.filewritewithfiledescriptor**, Namespace assigned to JVMXRay event type, FILE_WRITE_WITH_FILEDESCRIPTOR.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.link**, Namespace assigned to JVMXRay event type, LINK.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.clz.packageaccess**, Namespace assigned to JVMXRay event type, PACKAGE_ACCESS.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.clz.packagedefine**, Namespace assigned to JVMXRay event type, PACKAGE_DEFINE.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.grant.permission**, Namespace assigned to JVMXRay event type, PERMISSION.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.grant.permissionwithcontext**, Namespace assigned to JVMXRay event type, PERMISSION_WITH_CONTEXT.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.print**, Namespace assigned to JVMXRay event type, PRINT.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.propertiesany**, Namespace assigned to JVMXRay event type, PROPERTIES_ANY.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.propertiesnamed**, Namespace assigned to JVMXRay event type, PROPERTIES_NAMED.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.socketaccept**, Namespace assigned to JVMXRay event type, SOCKET_ACCEPT.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.socketconnect**, Namespace assigned to JVMXRay event type, SOCKET_CONNECT.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.socketconnectwithcontext**, Namespace assigned to JVMXRay event type, SOCKET_CONNECT_WITH_CONTEXT.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.socketmulticast**, Namespace assigned to JVMXRay event type, SOCKET_MULTICAST.
-
-**org.jvmxray.agent.driver.jvmxraysecuritymanager.events.sox.socketmulticastwithttl**, Namespace assigned to JVMXRay event type, SOCKET_MULTICAST_WITH_TTL.
+**org.jvmxray.events.socket.accept**, Accept socket connection from host and port.
+**org.jvmxray.events.socket.connect**, Open connection to specified host and port.
+**org.jvmxray.events.socket.connectwithcontext**, Open connection to specified host with additional context.
+**org.jvmxray.events.socket.listen**, Listen for incoming connections on port.
+**org.jvmxray.events.socket.multicast**, Broadcast traffic.  Seldom used.
+**org.jvmxray.events.socket.multicastwithttl**, Broadcast traffic.  Seldom used.
+```
 
 # Event Content and Filtering
 
