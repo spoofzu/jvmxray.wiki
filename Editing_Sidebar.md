@@ -2,7 +2,7 @@
 * [Requirements](https://github.com/spoofzu/jvmxray/wiki/Requirements)
 * [Download & Create Binaries From Source](https://github.com/spoofzu/jvmxray/wiki/Download-&-Create-Binaries-From-Source)
 * [Running Unit Tests](https://github.com/spoofzu/jvmxray/wiki/Running-Unit-Tests)
-* [General Webserver Configuration](https://github.com/spoofzu/jvmxray/wiki/General-Web-Server-Configurations)
+* [Monitoring a Sample Web Application, OWASP WebGoat](https://github.com/spoofzu/jvmxray/wiki/Monitoring-a-Sample-Web-Application-%E2%80%90-OWASP-WebGoat)
 * [Architecture](https://github.com/spoofzu/jvmxray/wiki/Architecture) 
 * [Events & Metadata](https://github.com/spoofzu/jvmxray/wiki/Events-&-Metadata)
 * [Performance](https://github.com/spoofzu/jvmxray/wiki/Performance)
