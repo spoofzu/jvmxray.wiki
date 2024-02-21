@@ -6,4 +6,5 @@
 * [Architecture](https://github.com/spoofzu/jvmxray/wiki/Architecture) 
 * [Events & Metadata](https://github.com/spoofzu/jvmxray/wiki/Events-&-Metadata)
 * [Performance](https://github.com/spoofzu/jvmxray/wiki/Performance)
+* [Tools & Utilities](https://github.com/spoofzu/jvmxray/wiki/Tools-&-Utilities)
 * [Guide for Reporting Problems](https://github.com/spoofzu/jvmxray/wiki/Guide-for-Reporting-Problems)
