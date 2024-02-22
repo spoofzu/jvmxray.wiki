@@ -24,7 +24,11 @@ To TRACE is fine.  The exit event is only generated when exiting the app, very i
 <Logger name="org.jvmxray.events.io.fileread" additivity="false" level="TRACE"/>
 ```
 
-This will turn on stackframes meta for fileread events.  Consider how many files your web application server stack reads, not only your app, but the entire stack.  Creating stackframes incurs a performance impact for generating the stackframes.  However, if you don't need to print all the frames.  You can limit the event meta logged to only meta in your applications packages.  Consider the following logback setting improvement,
+This will turn on stackframes meta for fileread events.  Consider how many files your web application server stack reads, not only your app, but the entire stack.  Creating stackframes incurs a performance impact for generating the stackframes.  
+
+**TODO: Following is inaccurate and requires update.**
+
+However, if you don't need to print all the frames.  You can limit the event meta logged to only meta in your applications packages.  Consider the following logback setting improvement,
 
 ```
 <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
