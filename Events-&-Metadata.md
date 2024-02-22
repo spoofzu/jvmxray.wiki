@@ -1,124 +1,98 @@
 
-Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by referenced Java documentation.
-
 # Anatomy of a logged JVMXRay event
-JVMXRay events are two part, 1) the primary event. 2) stacktrace data related to the event.  Consider JVMXRay primary event log message format.
-
-TIMESTAMP | THREAD | MDC | LOGGER | LEVEL | MESSAGE
-|----------|----------|----------|----------|----------|----------|
-2023-04-25T20:18:00.774Z | main | version=0.1 | org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.exit | WARN | EVENTTP={EXIT} EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe} AID={045db2423ef7485e-40573590-18725e16a5e-8000} CATEGORY={unit-test} P1={78} P2={} P3={}
-
-Following is a description of the primary event type column names.
+Following are descriptions of common event metadata.  Keep in mind, what is logged and how much detail is controlled by logback logging configuration you define.  You may see more or less information in your events.
 
 PRIMARY COLUMN NAME | DESCRIPTION | EXAMPLE
 |----------|----------|----------
 TIMESTAMP | ISO8601 timestamp | 2023-04-25T20:18:00.774Z 
 THREAD | Java thread id.  Useful when many different threads logging. | main
 MDC | Log framework Mapped Diagnostic Context(MDC) key/value pairs.  In this case, record format 0.1 | version=0.1
-LOGGER | Logger assigned to namespace.  Used to handle each message type uniquely | org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.exit
-LEVEL | Log level. JVMXRay is like your apps, lower levels like DEBUG, INFO include more meta (STACKFRM events) where as WARN only log the primary event. | WARN
-MESSAGE | Primary log framework message.  In the case of JVMXRay the MESSAGE is structured data with key/value pairs. (see next table details) | EVENTTP={EXIT} EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe} AID={045db2423ef7485e-40573590-18725e16a5e-8000} CATEGORY={unit-test} P1={78} P2={} P3={}
+LOGGER | Logger assigned to namespace.  Used to handle each message type uniquely | org.jvmxray.events.io.filewrite
+LEVEL | Log level. JVMXRay is like your apps, lower levels like DEBUG, INFO include more meta (STACKFRM events) where as WARN only log the primary event. | DEBUG
+MESSAGE | Primary log framework message.  In the case of JVMXRay the MESSAGE is structured data with key/value pairs. (see next table details) | AID=c2f97677bbccd0c2-6347816e-18d9eb374b8-8000 EID=6f77809c0b5f406f-3ab753c9-18d9eb3976b-7d7f CAT=unit-test P1=%2Fvar%2Ffolders%2Fzb%2Flw89d2ms76x75zfy_8btv4l40000gn%2FT%2Fjansi-2.4.0-5b614d71567410f3-libjansi.jnilib.lck P2= P3= CL=unassigned:org.codehaus.plexus.classworlds.realm.ClassRealm
 
-As mentioned, JVMXRay events are structured messages and includes key/value pairs in the MESSAGE column.  The explanation for these key/value pairs is the following.
+As mentioned, JVMXRay events are structured messages and includes key/value pairs in the MESSAGE column.  Since JVMXRay is extensible you may see other types of metadata not defined.  The explanation for JVMXRay key/value pairs is the following.
+
+MESSAGE KEY/PAIR | DESCRIPTION | EXAMPLE
+|----------|----------|---------- 
+EID | Unique event ID | EVENTID=6f77809c0b5f406f-3ab753c9-18d9eb3976b-7d7f
+AID | Application ID | AID=c2f97677bbccd0c2-6347816e-18d9eb374b8-8000
+CATEGORY | Event classification | CATEGORY=unit-test
+P1 | Parameter 1.  Value depends on event type (e.g., logger name).  In case of filewrite P1 is the file name. | P1=%2Fvar%2Ffolders%2Fzb%2Flw89d2ms76x75zfy_8btv4l40000gn%2FT%2Fjansi-2.4.0-5b614d71567410f3-libjansi.jnilib.lck
+P2 | Parameter 2. Value depends on event type (e.g., logger name). Unused for filewrite | 
+P2 | Parameter 3. Value depends on event type (e.g., logger name). Unused for filewrite |
+
+More information is logged if the log level assigned to the event namespace is TRACE or DEBUG.  For example, setting the log level of the namespace of the filewrite event to TRACE produces additional event metadata.  Consider the following.
+
+```
+<logger name="org.jvmxray.events.system.exit" level="DEBUG" additivity="false"/>
+```
+
+The additional metadata is logged as additional events that provide much more detail into the event fired.  The format is similar to the primary events but includes additional meta (key/value pairs) in the MESSAGE.  Following a description metadata available at the various log levels.
+
+**LogLevel>=INFO**
+
+If an event is logged, it has this following metadata at a minimum.
 
 MESSAGE KEY/PAIR | DESCRIPTION | EXAMPLE
 |----------|----------|----------
-EVENTTP | Event type |  EVENTTP={EXIT} 
-EVENTID | Unique event ID | EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe}
-AID | Application ID | AID={045db2423ef7485e-40573590-18725e16a5e-8000}
-CATEGORY | Event classification | CATEGORY={unit-test}
-P1 | Parameter 1.  Value depends on EVENTTP.  In case of EXIT P1 is the exit return code. | P1={78}
-P2 | Parameter 2. Value depends on EVENTTP. Unused for EVENTTP={EXIT} | 
-P2 | Parameter 3. Value depends on EVENTTP. Unused for EVENTTP={EXIT} |
+AID | Application ID.  Unique for each cloud process monitored. | AID=045db2423ef7485e-40573590-18725e16a5e-8000
+EID | Globally unique event ID | EVENTID=926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe
+CAT | Event classification | CATEGORY=unit-test
+P1 | Parameter 1, Optional depending on event type. | P1=abc.txt
+P2 | Parameter 2, Optional depending on event type. | P1=abc.txt
+P3 | Parameter 3, Optional depending on event type. | P1=abc.txt     
 
-More information is logged if the log level assigned to the event namespace is INFO or DEBUG.  For example, setting the log level of the namespace of the exit event to DEBUG produces additional event metadata.  Consider the following.
+**LogLevel=DEBUG**
 
-```
-<logger name="org.jvmxray.agent.driver.jvmxraysecuritymanager.events.system.exit" level="DEBUG" additivity="false"/>
-```
+If a DEBUG event is logged, it has all the metadata of preceding level and also the following additional metadata.
 
-The additional metadata is logged as additional events that provide much more detail into the event fired.  The format is similar to the primary events but includes additional meta (key/value pairs) in the MESSAGE.  Following a description of the subtypes.
-
-MESSAGE KEY/PAIR | DESCRIPTION | EXAMPLE
+MESSAGE KEYPAIR | DESCRIPTION | EXAMPLE
 |----------|----------|----------
-STACKFRM | String constant to identity encoded stackframe.  Makes these records easy to identify and search. |  STACKFRM
-LVL | Stackframe level.  Frames in the range of 0-N where zero is the first frame.  Note, there is a cap on the number of stackframes captured and currently, 100. | LVL={0}
-EVENTTP | Event type |  EVENTTP={EXIT} 
-EVENTID | Unique event ID | EVENTID={926bbb1e485f7e27-4d00bb7b-187ba10dfb4-7ffe}
-AID | Application ID | AID={045db2423ef7485e-40573590-18725e16a5e-8000}
-CATEGORY | Event classification | CATEGORY={unit-test}
-CLZ_LDR | Name of the classloader.  It's not always possible to retrieve the classloader name. | CLZ_LDR={primordial}
-CLZ_CN | Name of the loaded class. | CLZ_CN={java.lang.Thread} 
-CLZ_METHNM | Method name of originating event. | CLZ_METHNM={getStackTrace} 
-CLZ_MODNM | Module name | CLZ_MODNM={java.base}
-CLZ_MODVR | Module version | CLZ_MODVR={17.0.6} 
-CLZ_FILENM | Source of the class. | CLZ_FILENM={Thread.java} 
-CLZ_LINENO | Line number of originating event. | CLZ_LINENO={1610}
-CLZ_LOCATION | Location of loaded class.  Can be on a file system or URL.  Again, this info is always available. | CLZ_LOCATION={codesource null}
-CLZ_NATIVE | Is this method a native method?  Boolean: true or false. | CLZ_NATIVE={false}
+CL | Classloader that loaded the class. Format, classloader name:classloader class | CL=unassigned:org.codehaus.plexus.classworlds.realm.ClassRealm
+
+**LogLevel=TRACE**
+
+If a TRACE event is logged, it has all the metadata of preceding level and also the following additional metadata.  Use this level sparingly since too much stackframe will create a performance problem on the server.  This is an age old problem balancing application logging.
+
+MESSAGE KEYPAIRS | DESCRIPTION | EXAMPLE
+|----------|----------|----------
+DUMPSTACK | Java stacktrace data containing the class, location it was loaded, and line number at the time the event was fired. Format, classname.methodname(location[filename:linenumber])--> next... | DUMPSTACK=...
+
+As mentioned previously, your events may have more or less metadata depending on the features you enabled on your server. 
+
 
 # JVMXRay Event Types
+To better understand the metadata available to each event type refer to the online Java documentation links (included).
 | EVENT TYPE           |FIRED BY CALL TO    | DESCRIPTION                                                        |
 | :-------------       | :-------    | :------------------------------------------------------------------- |
-| ACCESS_SECURITY      | [SecurityManager.checkSecurityAccess(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkSecurityAccess(java.lang.String)) | Event fired when permission with the specified permission target name should be granted or denied. |
-| ACCESS_THREAD        | [SecurityManager.checkAccess(Thread)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkAccess(java.lang.Thread)) | Event fired when calling thread attempts to modify thread argument.  |
-| ACCESS_THREADGROUP   | [SecurityManager.checkAccess(ThreadGroup)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkAccess(java.lang.ThreadGroup))     | Event fired when calling thread attempts to modify the thread group argument. | 
-| CLASSLOADER_CREATE 	| [SecurityManager.checkCreateClassLoader()](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkCreateClassLoader() )    | Event fired upon creation of a new class loader.| 
-| EXIT               	| [SecurityManager.checkExit(int)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkExit(int))   |  Event fired upon request to halt Java Virtual Machine with specified status code.| 
-| FACTORY               | [SecurityManager.checksetFactory()](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkSetFactory())    | Event fired upon requests to set the socket factory used by ServerSocket or Socket, or the stream handler factory used by URL.| 
-| FILE_DELETE      	| [SecurityManager.checkDelete(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkDelete(java.lang.String))   | Event fired upon request to delete specified file.| 
-| FILE_EXECUTE      	| [SecurityManager.checkExec(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkExec(java.lang.String))   | Event fired upon request to execute specified subprocesses. | 
-| FILE_READ  	     	| [SecurityManager.checkRead(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkRead(java.lang.String))    | Event fired upon request to read a specified file.| 
-| FILE_READ_WITH_CONTEXT  | [SecurityManager.checkRead(String,Object)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkRead(java.lang.String,java.lang.Object))   | Event fired upon request to read a specified file within a security context. | 
-| FILE_READ_WITH_FILEDESCRIPTOR	 | [SystemManager.checkRead(FileDescriptor)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkRead(java.io.FileDescriptor)) | Event fired upon request to read from a file descriptor.| 
-| FILE_WRITE  	      	| [SystemManager.checkWrite(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkWrite(java.lang.String))	 | Event fired upon request to write a specified file.| 
-| FILE_WRITE_WITH_FILEDESCRIPTOR  | [SystemManager.checkWrite(FileDescriptor)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkWrite(java.io.FileDescriptor)) | Event fired upon request to write to a file descriptor. | 
-| LINK           | [SystemManager.checkLink(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkLink(java.lang.String))    | Event fired upon request to dynamically link a specified library.| 
-| PACKAGE_ACCESS    | [SystemManager.checkPackageAccess(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPackageAccess(java.lang.String))	 | Event fired upon request to access a package.  | 
-| PACKAGE_DEFINE     	| [SystemManager.checkPackageDefinition(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPackageDefinition(java.lang.String))	 | Event fired upon request to define classes in the specified package.| 
-| PERMISSION         	| [SystemManager.checkPermission(Permission)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPermission(java.security.Permission))	 | Event fired upon request to privileged resource request.| 
-| PERMISSION_WITH_CONTEXT  | [SystemManager.checkPermission(Permission,Object)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPermission(java.security.Permission,java.lang.Object))	 | Event fired upon request to privileged resource request within a security  context.| 
-| PRINT            | [SystemManager.checkPrintJobAccess()](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPrintJobAccess())  		 | Event fired upon request to initiate a print job. | 
-| PROPERTIES_ANY     | [SystemManager.checkPropertiesAccess()](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPropertiesAccess())		 | Event fired upon request to access System Properties. |  
-| PROPERTIES_NAMED   |	[SystemManager.checkPropertyAccess(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPropertyAccess(java.lang.String))	 | Event fired upon request to access named System Property. | 
-| SOCKET_ACCEPT      | [SystemManager.checkAccept(String,int)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkAccept(java.lang.String,int))		 | Event fired upon socket accepted state. | 
-| SOCKET_CONNECT     | [SystemManager.checkConnect(String,int)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkConnect(java.lang.String,int))		 | Event fired upon socket connected state. | 
-| SOCKET_CONNECT_WITH_CONTEXT	| [SystemManager.checkConnect(String,int,Object)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkConnect(java.lang.String,int,java.lang.Object)) | Event fired upon socket connected state within a security context. | 
-| SOCKET_LISTEN      | [SystemManager.checkListen(int)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkListen(int))		 | Event fired upon socket listen state. | 
-| SOCKET_MULTICAST   | [SystemManager.checkMulticast(InetAddress)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkMulticast(java.net.InetAddress))		 | Event fired for multi-cast socket (join/leave/send/or receive) events. | 
-| SOCKET_MULTICAST_WITH_TTL | [SystemManager.checkMulticast(InetAddress, byte)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkMulticast(java.net.InetAddress,byte))	 | Event fired for multi-cast socket (join/leave/send/or receive) events will TTL.| 
-
-# JVMXRay Event Metadata
-Following is available metadata based upon event type.
-| EVENT TYPE                | METADATA DESCRIPTION                                                        |
-| :-------------             |:------------------------------------------------------------------- |
-| ACCESS_SECURITY   	         | Target Permission Name, Call Stack (if present)| 
-| ACCESS_THREAD     		|  Thread Info, Call Stack (if present)| 
-| ACCESS_THREADGROUP 		|  ThreadGroup Info, Call Stack (if present)| 
-| CLASSLOADER_CREATE 		|  Call Stack (if present) | 
-| EXIT               		|  Exit Code, Call Stack (if present) | 
-| FACTORY                      	 | Call Stack (if present) | 
-| FILE_DELETE      		 | Fully Qualified File Name, Call Stack (if present) | 
-| FILE_EXECUTE      		 | Command, Call Stack (if present) | 
-| FILE_READ  	     		 | Fully Qualified File Name, Call Stack (if present) | 
-| FILE_READ_WITH_CONTEXT           | Fully Qualified File Name, Context Info, Call Stack (if present) | 
-| FILE_READ_WITH_FILEDESCRIPTOR	 | File Descriptor Info, Call Stack (if present) | 
-| FILE_WRITE  	      		 | Fully Qualified File Name, Call Stack (if present) | 
-| FILE_WRITE_WITH_FILEDESCRIPTOR	|  File Descriptor Info, Call Stack (if present) | 
-| LINK               		 |  Library Name, Call Stack (if present) | 
-| PACKAGE_ACCESS     		 | Package Name, Call Stack (if present)  | 
-| PACKAGE_DEFINE     		 | Package Name, Call Stack (if present) | 
-| PERMISSION         		 | Permission Name, Permission Actions, Permission Class Name, Call Stack (if  present)| 
-| PERMISSION_WITH_CONTEXT	| Permission Name, Permission Actions, Permission Class Name, Context, Call Stack (if present) | 
-| PRINT              		 | Call Stack (if present) | 
-| PROPERTIES_ANY     		 |  Call Stack (if present) | 
-| PROPERTIES_NAMED   		 | Property Name, Call Stack (if present) | 
-| SOCKET_ACCEPT      		 | Host Name or IP, Port Number, Call Stack (if present) | 
-| SOCKET_CONNECT     		 | Host Name or IP, Port Number, Call Stack (if present) | 
-| SOCKET_CONNECT_WITH_CONTEXT	 | Host Name or IP, Port Number, Context, Call Stack (if present) | 
-| SOCKET_LISTEN      		 | Port Number, Call Stack (if present) | 
-| SOCKET_MULTICAST   		| IP, Call Stack (if present) |     
-| SOCKET_MULTICAST_WITH_TTL	 | IP, TTL, Call Stack (if present) | 
+| org.jvmxray.events.access.target | [SecurityManager.checkSecurityAccess(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkSecurityAccess(java.lang.String)) | Event fired when permission with the specified permission target name should be granted or denied. |
+| org.jvmxray.events.access.thread | [SecurityManager.checkAccess(Thread)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkAccess(java.lang.Thread)) | Event fired when calling thread attempts to modify thread argument.  |
+| org.jvmxray.events.access.threadgroup | [SecurityManager.checkAccess(ThreadGroup)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkAccess(java.lang.ThreadGroup))     | Event fired when calling thread attempts to modify the thread group argument. | 
+| org.jvmxray.events.classloader.create | [SecurityManager.checkCreateClassLoader()](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkCreateClassLoader() )    | Event fired upon creation of a new class loader.| 
+| org.jvmxray.events.system.exit | [SecurityManager.checkExit(int)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkExit(int))   |  Event fired upon request to halt Java Virtual Machine with specified status code.| 
+| org.jvmxray.events.system.factory | [SecurityManager.checksetFactory()](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkSetFactory())    | Event fired upon requests to set the socket factory used by ServerSocket or Socket, or the stream handler factory used by URL.| 
+| org.jvmxray.events.io.filedelete | [SecurityManager.checkDelete(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkDelete(java.lang.String))   | Event fired upon request to delete specified file.| 
+| org.jvmxray.events.system.execute | [SecurityManager.checkExec(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkExec(java.lang.String))   | Event fired upon request to execute specified subprocesses. | 
+| org.jvmxray.events.io.fileread | [SecurityManager.checkRead(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkRead(java.lang.String))    | Event fired upon request to read a specified file.| 
+| org.jvmxray.events.io.filereadwithcontext | [SecurityManager.checkRead(String,Object)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkRead(java.lang.String,java.lang.Object))   | Event fired upon request to read a specified file within a security context. | 
+| org.jvmxray.events.io.filereadwithfiledescriptor | [SystemManager.checkRead(FileDescriptor)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkRead(java.io.FileDescriptor)) | Event fired upon request to read from a file descriptor.| 
+| org.jvmxray.events.io.filewrite | [SystemManager.checkWrite(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkWrite(java.lang.String))	 | Event fired upon request to write a specified file.| 
+| org.jvmxray.events.io.filewritewithfiledescriptor | [SystemManager.checkWrite(FileDescriptor)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkWrite(java.io.FileDescriptor)) | Event fired upon request to write to a file descriptor. | 
+| org.jvmxray.events.system.link" | [SystemManager.checkLink(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkLink(java.lang.String))    | Event fired upon request to dynamically link a specified library.| 
+| org.jvmxray.events.classloader.packageaccess | [SystemManager.checkPackageAccess(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPackageAccess(java.lang.String))	 | Event fired upon request to access a package.  | 
+| org.jvmxray.events.classloader.packagedefine | [SystemManager.checkPackageDefinition(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPackageDefinition(java.lang.String))	 | Event fired upon request to define classes in the specified package.| 
+| org.jvmxray.events.permission.check | [SystemManager.checkPermission(Permission)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPermission(java.security.Permission))	 | Event fired upon request to privileged resource request.| 
+| org.jvmxray.events.permission.checkwithcontext | [SystemManager.checkPermission(Permission,Object)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPermission(java.security.Permission,java.lang.Object))	 | Event fired upon request to privileged resource request within a security  context.| 
+| org.jvmxray.events.system.print | [SystemManager.checkPrintJobAccess()](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPrintJobAccess())  		 | Event fired upon request to initiate a print job. | 
+| org.jvmxray.events.system.propertiesany | [SystemManager.checkPropertiesAccess()](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPropertiesAccess())		 | Event fired upon request to access System Properties. |  
+| org.jvmxray.events.system.properertiesnamed |	[SystemManager.checkPropertyAccess(String)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkPropertyAccess(java.lang.String))	 | Event fired upon request to access named System Property. | 
+| org.jvmxray.events.socket.accept | [SystemManager.checkAccept(String,int)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkAccept(java.lang.String,int))		 | Event fired upon socket accepted state. | 
+| org.jvmxray.events.socket.connect | [SystemManager.checkConnect(String,int)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkConnect(java.lang.String,int))		 | Event fired upon socket connected state. | 
+| org.jvmxray.events.socket.connectwithcontext | [SystemManager.checkConnect(String,int,Object)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkConnect(java.lang.String,int,java.lang.Object)) | Event fired upon socket connected state within a security context. | 
+| org.jvmxray.events.socket.listen | [SystemManager.checkListen(int)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkListen(int))		 | Event fired upon socket listen state. | 
+| org.jvmxray.events.socket.multicast | [SystemManager.checkMulticast(InetAddress)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkMulticast(java.net.InetAddress))		 | Event fired for multi-cast socket (join/leave/send/or receive) events. | 
+| org.jvmxray.events.socket.multicastwithttl | [SystemManager.checkMulticast(InetAddress, byte)](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html#checkMulticast(java.net.InetAddress,byte))	 | Event fired for multi-cast socket (join/leave/send/or receive) events will TTL.| 
 
 # Important Related JVM Resources
 The following are additional resources related to core Java features significant to JVMXRay.
@@ -126,4 +100,4 @@ The following are additional resources related to core Java features significant
 
 [java.lang.SecurityManager](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/lang/SecurityManager.html), This is the base class for NullSecurityManager and all security manager implementations.
 
-[Default Policy Implementation and Policy File Syntax](https://docs.oracle.com/javase/8/docs/technotes/guides/security/PolicyFiles.html), provided as a reference but policy enforcement is not supported in the NullSecurityManager.
+[Default Policy Implementation and Policy File Syntax](https://docs.oracle.com/javase/8/docs/technotes/guides/security/PolicyFiles.html), provided as a reference but policy enforcement is not supported by JVMXRay currently.
