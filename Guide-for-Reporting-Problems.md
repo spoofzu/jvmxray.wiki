@@ -31,5 +31,5 @@ When reporting problems with agent please include the following.
 
 ![mainpage](https://user-images.githubusercontent.com/8450615/107592003-b933ba80-6bc0-11eb-816b-d08e64fad729.png)
 
-**A4, app configuration** What is the tech stack for your web application server?  Are you using Spring Framework, Apache, etc. Include any relevant version information, settings, etc.
+**A4, App configuration** What is the tech stack for your web application server?  Are you using Spring Framework, Apache, etc. Include any relevant version information, settings, etc.
 
