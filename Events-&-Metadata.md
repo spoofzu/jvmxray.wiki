@@ -1,5 +1,5 @@
 
-Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by Java documentation.
+Following is a summary of events you can capture from JVMXRay.  The events are issued from the JVM for access requests to protected resources.  Specifics about the events and metadata are provided by referenced Java documentation.
 
 # Anatomy of a logged JVMXRay event
 JVMXRay events are two part, 1) the primary event. 2) stacktrace data related to the event.  Consider JVMXRay primary event log message format.
