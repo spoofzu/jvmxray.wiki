@@ -64,6 +64,4 @@ JVMXRay stands as a comprehensive solution for security event monitoring in Java
 
 Following are some considerations and limitations of JVMXRay.
 
-**No policy enforcement support**, JVMXRay is an information collection technology. For now, we are taking baby steps, build everyone's experience with event processing, then perhaps take on bigger goals like future enforcement.
-
-**java.lang.SecurityManager deprecation**, The Java team has announced the deprecation and future removal of SecurityManager.  Currently, JVMXRay uses Java SecurityManager as a means to gather security event data for logging.  At the time of this writing, only the latest versions of Java SE generate a warning in logs when SecurityManager used.  Eventually, SecurityManager will be removed but it's likely many years down the road. Even so, there is alternative migration paths available the projects considering.  For more information see the following, [JEP 411](https://openjdk.org/jeps/411) and [New candidate JEP: 411: Deprecate the Security Manager for Removal](https://mail.openjdk.org/pipermail/security-dev/2021-April/025486.html)
+**No policy enforcement support**, JVMXRay is an information collection technology. There are no plans for enforcement at the moment.
