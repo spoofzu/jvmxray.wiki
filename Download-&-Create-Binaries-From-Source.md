@@ -8,7 +8,7 @@ Building from source is easy.  Following are the steps to produce the distributi
 4) Build the JVMXRay project.
 >       mvn clean install
 
-**Congratulations, you have binaries!**
+**Congratulations, you've compiled the JVMXRay source, yay!**
 
 Ok, now you have built JVMXRay binaries but how do you demonstrate it's working?
 
